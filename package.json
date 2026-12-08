@@ -1,0 +1,16 @@
+{
+  "name": "backfabric-website",
+  "private": true,
+  "description": "The backfabric website: an open lab for networks of AI agents",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^4.1.1",
+    "markdown-it": "^14.1.0"
+  }
+}

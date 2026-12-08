@@ -1,0 +1,80 @@
+{# The example network: the map, a card for the selected part, the policy matrix (src/_data/team.js). #}
+  <div class="team reveal" data-team="coordinator">
+    <figure class="team-map">
+      <svg viewBox="0 0 1000 680" role="group" aria-label="The example network: agents, tools, channels and a person, grouped by where they run, joined by the calls the policy allows">
+        {%- for z in team.zones %}
+        <g class="zone">
+          <rect x="{{ z.x }}" y="{{ z.y }}" width="{{ z.w }}" height="{{ z.h }}" rx="22"/>
+          <text x="{{ z.x + 18 }}" y="{{ z.y + 28 }}">{{ z.label | upper }}</text>
+        </g>
+        {%- endfor %}
+        {%- for e in team.edges %}
+        <path class="edge edge-{{ e.kind }}" data-from="{{ e.from }}" data-to="{{ e.to }}" d="{{ e.d }}"/>
+        {%- endfor %}
+        {%- for n in team.nodes %}
+        <g class="node node-{{ n.kind }}" data-node="{{ n.id }}" transform="translate({{ n.x }} {{ n.y }})" tabindex="0" role="button" aria-pressed="false" aria-label="{{ n.label }}">
+          <rect x="{{ -n.w / 2 }}" y="{{ -n.h / 2 }}" width="{{ n.w }}" height="{{ n.h }}" rx="{{ n.h / 2 if n.kind == 'tool' else 12 }}"/>
+          {%- if n.kind == "agent" %}<circle cx="{{ -n.w / 2 + 16 }}" cy="0" r="4"/>{% endif %}
+          <text x="{{ 7 if n.kind == 'agent' else 0 }}" y="6">{{ n.label }}</text>
+        </g>
+        {%- endfor %}
+        <g class="fabric-line">
+          <line x1="10" y1="636" x2="990" y2="636"/>
+          <text x="500" y="664">ONE NETWORK · AN IDENTITY PER AGENT · ONE POLICY · EVERY CALL CHECKED AND RECORDED</text>
+        </g>
+      </svg>
+      <figcaption class="team-legend">
+        <span class="lg lg-a2a">agent to agent · A2A</span>
+        <span class="lg lg-tool">agent to tool · MCP</span>
+        <span class="lg lg-model">model calls</span>
+        <span class="lg lg-channel">channel</span>
+        <span class="lg lg-approval">a person's yes</span>
+      </figcaption>
+    </figure>
+    <div class="team-panel" aria-live="polite">
+      {%- for n in team.nodes %}
+      <article class="team-card team-card-{{ n.kind }}" data-card="{{ n.id }}">
+        <p class="card-tag">{% if n.kind == "agent" %}Agent{% elif n.kind == "tool" %}{% if n.id == "models" or n.id == "signer" %}Capability{% else %}MCP server{% endif %}{% elif n.kind == "channel" %}Channel{% else %}Person{% endif %} · {{ n.where }}</p>
+        <h3>{{ n.label }}</h3>
+        <p class="team-text">{{ n.text }}</p>
+        {%- if n.out.length %}
+        <p class="team-sub">{% if n.kind == "person" %}Approves{% elif n.kind == "channel" %}Delivers to{% else %}May reach{% endif %}</p>
+        <ul class="team-list">
+          {%- for e in n.out %}<li><b>{{ e.label }}</b><span>{{ e.note }}</span>{% if e.level == "approval" %}<i class="lvl lvl-approval">after a yes</i>{% elif e.level == "read" %}<i class="lvl lvl-read">read</i>{% endif %}</li>{% endfor %}
+        </ul>
+        {%- endif %}
+        {%- if n.kind != "agent" and n.in.length %}
+        <p class="team-sub">Reached by</p>
+        <ul class="team-list">
+          {%- for e in n.in %}<li><b>{{ e.label }}</b><span>{{ e.note }}</span></li>{% endfor %}
+        </ul>
+        {%- endif %}
+        {%- if n.never %}
+        <p class="team-sub">Never</p>
+        <ul class="team-list team-never">
+          {%- for line in n.never %}<li><span>{{ line }}</span></li>{% endfor %}
+        </ul>
+        {%- endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="matrix-wrap reveal">
+    <table class="matrix">
+      <caption>The whole policy for tools and models, agent by agent. Calls between agents are on the map.</caption>
+      <thead>
+        <tr><th scope="col">Agent</th>{% for c in team.columns %}<th scope="col"><span>{{ c.label }}</span></th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {%- for row in team.matrix %}
+        <tr data-row="{{ row.id }}">
+          <th scope="row">{{ row.label }}</th>
+          {%- for cell in row.cells %}
+          <td>{% if cell %}<i class="dot dot-{{ cell.level }}" title="{{ cell.note }}"></i><span class="sr">{{ cell.level }}: {{ cell.note }}</span>{% else %}<i class="dot dot-none"></i><span class="sr">no access</span>{% endif %}</td>
+          {%- endfor %}
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    <p class="matrix-legend"><span><i class="dot dot-use"></i>may use, within its scope</span><span><i class="dot dot-read"></i>may read</span><span><i class="dot dot-approval"></i>only after a person's yes</span><span><i class="dot dot-none"></i>refused by the network</span></p>
+  </div>
