@@ -14,14 +14,14 @@ preload:
     {{ layer(scene.city, "art art-city") }}
   </div>
   <div class="hero-inner">
-    <p class="kicker"><i aria-hidden="true"></i> Open source · Open lab</p>
+    <p class="kicker"><i aria-hidden="true"></i> An open research lab</p>
     <h1 id="hero-title" class="wordmark">backfabric</h1>
     <div class="hero-copy">
       <p class="pitch">Open infrastructure for networks of AI agents.</p>
-      <p class="lede">Run agents on any cloud or machine you have and join them into one network: each with its own identity and rights, talking over open protocols, every call recorded. By <a href="{{ site.author.url }}">{{ site.author.name }}</a>.</p>
+      <p class="lede">Run agents on any cloud or machine you have and join them into one network: each with its own identity and rights, talking over open protocols, every call recorded. We build it in the open, run it on our own network first and publish what we learn, so anyone can run it without paying us or asking a cloud for permission. An independent lab by <a href="{{ site.author.url }}">{{ site.author.name }}</a>.</p>
       <div class="cta">
-        <a class="btn btn-sun" href="{{ site.contact }}">Run a pilot with us</a>
-        <a class="btn btn-glass" href="#problem">How it works</a>
+        <a class="btn btn-sun" href="#research">The research</a>
+        <a class="btn btn-glass" href="#start">Work with us</a>
       </div>
     </div>
   </div>
@@ -137,36 +137,63 @@ preload:
   {% include "team-map.njk" %}
 </section>
 
-<section id="start" class="section aura" style="--aura: rgb(255 107 74 / 0.14); --aura-x: 55%; --aura-y: 20%" aria-labelledby="start-title">
-  <div class="start-grid">
-    <div class="reveal">
-      <p class="eyebrow"><b>04</b> Start</p>
-      <h2 id="start-title" class="display">Your first agents,<br><span class="sun">with us.</span></h2>
-      <p class="intro">We are working with a few pilot teams to bring backfabric from our own network to theirs. A pilot starts small: one or two agents doing real work, with rights you have read and approved.</p>
-      <ol class="steps">
-        <li><span>We go through your team's work together and pick the first jobs worth giving to agents.</span></li>
-        <li><span>For each agent we write down what it may reach, and what it never may. You review every line.</span></li>
-        <li><span>You choose where things run: your cloud, a rented server, a machine in the office.</span></li>
-        <li><span>We set up the network and the first agents with you, and watch the record together.</span></li>
-        <li><span>The setup lives in your own private repository. The platform is open source; you are never locked in.</span></li>
-      </ol>
-      <div class="cta">
-        <a class="btn btn-sun" href="{{ site.contact }}">Run a pilot with us</a>
-        <a class="btn btn-glass" href="#opening">What is open today</a>
-      </div>
-    </div>
-    <div class="terminal reveal" data-typed role="group" aria-label="An example of a policy file in your private repository">
-      <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>network/policy.yaml</span></div>
-      <pre><span data-line class="c"># your private repository, reviewed by you</span><span data-line><span data-cmd>support:</span></span><span data-line><span data-cmd>  tickets: its own queue</span></span><span data-line><span data-cmd>  docs: public pages</span></span><span data-line>&nbsp;</span><span data-line><span data-cmd>developer:</span></span><span data-line><span data-cmd>  forge: its branches, pull requests</span></span><span data-line><span data-cmd>  signer: sign its commits</span></span><span data-line>&nbsp;</span><span data-line><span data-cmd>release:</span></span><span data-line><span data-cmd>  deploy: after the maintainer's yes</span></span><span data-line>&nbsp;</span><span data-line class="c"># anything not listed is refused</span></pre>
-    </div>
+<section id="research" class="section aura" style="--aura: rgb(255 46 136 / 0.12); --aura-x: 60%" aria-labelledby="research-title">
+  <div class="section-head reveal">
+    <p class="eyebrow"><b>04</b> Research</p>
+    <h2 id="research-title" class="display">A lab for<br><span class="sun">teams of agents</span>.</h2>
+    <p class="intro">backfabric is where we study how teams of agents work: the infrastructure under them, how they stay safe, and how an organization changes when agents do much of its work. Sandboxes, scoped tokens and audit logs each solve one piece; the hard part is where they meet, over the whole life of an agent. Findings will be published here as they take shape.</p>
+  </div>
+  <div class="bento">
+    <article class="card third reveal" data-glow style="--tint: var(--amber)">
+      <p class="card-tag">Authority</p>
+      <h3>Rights that don't come back</h3>
+      <p>When an agent crashes, resumes, forks or is rolled back, no revoked permission may return, no committed effect may repeat, and legitimate progress must survive.</p>
+    </article>
+    <article class="card third reveal" data-glow style="--tint: var(--teal)">
+      <p class="card-tag">Evidence</p>
+      <h3>Receipts for what agents did</h3>
+      <p>Separate who approved, what was authorized, what was committed and what was observed outside, so a small team can reconstruct an incident without handing over every prompt.</p>
+    </article>
+    <article class="card third reveal" data-glow style="--tint: var(--violet)">
+      <p class="card-tag">Least privilege</p>
+      <h3>Rights measured in effects</h3>
+      <p>What an agent can actually change, not which tools it can name. How close real grants come to the least an agent needs, and what a policy can take away without breaking the work.</p>
+    </article>
+    <article class="card reveal" data-glow style="--tint: var(--coral)">
+      <p class="card-tag">Portability</p>
+      <h3>What survives a move</h3>
+      <p>Move an agent from a cloud to a rented server or a machine at home: what keeps working, what breaks, and which promises a platform really keeps. Measured across the places agents run today.</p>
+    </article>
+    <article class="card reveal" data-glow style="--tint: var(--pink)">
+      <p class="card-tag">Organizations</p>
+      <h3>A team that builds itself</h3>
+      <p>A company described as code, where agents propose changes to their own platform and people set the rules of that evolution. backfabric itself is meant to be developed this way, and studied while it is.</p>
+    </article>
   </div>
 </section>
 
 <section id="opening" class="section" aria-labelledby="opening-title">
   <div class="section-head reveal">
-    <p class="eyebrow"><b>05</b> What is open</p>
-    <h2 id="opening-title" class="display">Opened<br><span class="sea">piece by piece</span>.</h2>
-    <p class="intro">Everything runs first on our own network. A piece opens once it has worked there and holds nothing that belongs to one network: code, documentation, guides and videos.</p>
+    <p class="eyebrow"><b>05</b> Open by default</p>
+    <h2 id="opening-title" class="display">Built in the open,<br><span class="sea">piece by piece</span>.</h2>
+    <p class="intro">Everything runs first on our own network. A piece opens once it has worked there and holds nothing that belongs to one network.</p>
+  </div>
+  <div class="bento">
+    <article class="card third reveal" data-glow style="--tint: var(--teal)">
+      <p class="card-tag">Code</p>
+      <h3>Runs without us</h3>
+      <p>Open source, on open protocols. Anyone can run it on their own machines; nothing depends on buying a product or an account with us.</p>
+    </article>
+    <article class="card third reveal" data-glow style="--tint: var(--amber)">
+      <p class="card-tag">Decisions</p>
+      <h3>Every choice on record</h3>
+      <p>Each decision that is hard to reverse is written down with the options that lost and why, so others can disagree with us on the facts.</p>
+    </article>
+    <article class="card third reveal" data-glow style="--tint: var(--violet)">
+      <p class="card-tag">Knowledge</p>
+      <h3>Guides, notes, videos</h3>
+      <p>How to run your first network, what we tried, what failed. Written for small teams, not only for platform engineers.</p>
+    </article>
   </div>
   <div class="board">
     {% for col in opening %}
@@ -185,11 +212,61 @@ preload:
   </div>
 </section>
 
+<section id="who" class="section aura" style="--aura: rgb(47 243 224 / 0.1); --aura-x: -10%" aria-labelledby="who-title">
+  <div class="section-head reveal">
+    <p class="eyebrow"><b>06</b> Who it's for</p>
+    <h2 id="who-title" class="display">Agents shouldn't be rented<br><span class="sun">from a distant cloud</span>.</h2>
+    <p class="intro">Cloud platforms for agents are convenient and keep you in one cloud. backfabric is for people who want their agents, their data and their rules to stay theirs.</p>
+  </div>
+  <div class="bento">
+    <article class="card third reveal" data-glow style="--tint: var(--amber)">
+      <p class="card-tag">Small teams</p>
+      <h3>Startups and small companies</h3>
+      <p>A handful of people who want agents to take on real work, without a platform team or a contract with one cloud.</p>
+    </article>
+    <article class="card third reveal" data-glow style="--tint: var(--teal)">
+      <p class="card-tag">Public interest</p>
+      <h3>Nonprofits and co-ops</h3>
+      <p>Organizations that hold other people's data and can't afford for an agent to leak it, or to depend on a vendor that may change its terms.</p>
+    </article>
+    <article class="card third reveal" data-glow style="--tint: var(--violet)">
+      <p class="card-tag">Builders</p>
+      <h3>Researchers and engineers</h3>
+      <p>People studying or building agent infrastructure who need an open, working system to measure, extend and argue with.</p>
+    </article>
+  </div>
+</section>
+
+<section id="start" class="section aura" style="--aura: rgb(255 107 74 / 0.14); --aura-x: 55%; --aura-y: 20%" aria-labelledby="start-title">
+  <div class="start-grid">
+    <div class="reveal">
+      <p class="eyebrow"><b>07</b> Work with us</p>
+      <h2 id="start-title" class="display">Run it<br><span class="sun">with us.</span></h2>
+      <p class="intro">We work with a few teams to bring backfabric from our own network to theirs, and learn from every one. It starts small: one or two agents doing real work, with rights you have read and approved. The code is free; teams that want help running it work with us, and that is how the lab is funded.</p>
+      <ol class="steps">
+        <li><span>We go through your team's work together and pick the first jobs worth giving to agents.</span></li>
+        <li><span>For each agent we write down what it may reach, and what it never may. You review every line.</span></li>
+        <li><span>You choose where things run: your cloud, a rented server, a machine in the office.</span></li>
+        <li><span>We set up the network and the first agents with you, and watch the record together.</span></li>
+        <li><span>The setup lives in your own private repository. The platform is open source; you are never locked in.</span></li>
+      </ol>
+      <div class="cta">
+        <a class="btn btn-sun" href="{{ site.contact }}">Write to us</a>
+        <a class="btn btn-glass" href="#opening">What is open</a>
+      </div>
+    </div>
+    <div class="terminal reveal" data-typed role="group" aria-label="An example of a policy file in your private repository">
+      <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>network/policy.yaml</span></div>
+      <pre><span data-line class="c"># your private repository, reviewed by you</span><span data-line><span data-cmd>support:</span></span><span data-line><span data-cmd>  tickets: its own queue</span></span><span data-line><span data-cmd>  docs: public pages</span></span><span data-line>&nbsp;</span><span data-line><span data-cmd>developer:</span></span><span data-line><span data-cmd>  forge: its branches, pull requests</span></span><span data-line><span data-cmd>  signer: sign its commits</span></span><span data-line>&nbsp;</span><span data-line><span data-cmd>release:</span></span><span data-line><span data-cmd>  deploy: after the maintainer's yes</span></span><span data-line>&nbsp;</span><span data-line class="c"># anything not listed is refused</span></pre>
+    </div>
+  </div>
+</section>
+
 <section id="stack" class="section aura" style="--aura: rgb(138 92 255 / 0.2); --aura-x: 0%; --aura-y: 30%" aria-labelledby="stack-title">
   <div class="section-head reveal">
-    <p class="eyebrow"><b>06</b> For engineers</p>
+    <p class="eyebrow"><b>08</b> For engineers</p>
     <h2 id="stack-title" class="display">Five layers.<br><span class="sun">Upstream first.</span></h2>
-    <p class="intro">Only the bottom layer knows where things run. Everything above it is the same on a cloud, a rented server or a machine at home, and is built from open projects wherever one exists.</p>
+    <p class="intro">Only the bottom layer knows where things run. Everything above it is the same on a cloud, a rented server or a machine at home, and is built from open projects wherever one exists. "Running" means running in our own network today.</p>
   </div>
   <div class="stack-grid">
     <div class="tower" data-tower data-active="1" aria-hidden="true">
@@ -246,7 +323,7 @@ preload:
 
 <section id="rules" class="section" aria-labelledby="rules-title">
   <div class="section-head reveal">
-    <p class="eyebrow"><b>07</b> Rules</p>
+    <p class="eyebrow"><b>09</b> Rules</p>
     <h2 id="rules-title" class="display">Seven rules<br>behind <span class="sun">the network</span>.</h2>
     <p class="intro">Each one is enforced by the platform, not left to the agent's good behaviour.</p>
   </div>
@@ -259,31 +336,6 @@ preload:
     <li><i class="sun" aria-hidden="true">vi</i><h3>Unknown stays unknown</h3><p>If an effect may or may not have happened, it is flagged, not silently retried.</p></li>
     <li><i class="sun" aria-hidden="true">vii</i><h3>Upstream first</h3><p>Open projects come before code of our own. Less custom code means less to audit.</p></li>
   </ul>
-</section>
-
-<section id="research" class="section aura" style="--aura: rgb(255 46 136 / 0.12); --aura-x: 60%" aria-labelledby="research-title">
-  <div class="section-head reveal">
-    <p class="eyebrow"><b>08</b> Research</p>
-    <h2 id="research-title" class="display">Questions we<br><span class="sun">work on in the open</span>.</h2>
-    <p class="intro">Sandboxes, scoped tokens and audit logs each solve one piece. The hard part is where they meet, over the whole life of an agent.</p>
-  </div>
-  <div class="bento">
-    <article class="card third reveal" data-glow style="--tint: var(--amber)">
-      <p class="card-tag">Authority</p>
-      <h3>Rights that don't come back</h3>
-      <p>When an agent crashes, resumes, forks or is rolled back, no revoked permission may return, no committed effect may repeat, and legitimate progress must survive.</p>
-    </article>
-    <article class="card third reveal" data-glow style="--tint: var(--teal)">
-      <p class="card-tag">Evidence</p>
-      <h3>Receipts for what agents did</h3>
-      <p>Separate who approved, what was authorized, what was committed and what was observed outside, so a small team can reconstruct an incident without handing over every prompt.</p>
-    </article>
-    <article class="card third reveal" data-glow style="--tint: var(--pink)">
-      <p class="card-tag">Organizations</p>
-      <h3>A team that builds itself</h3>
-      <p>A company described as code, where agents propose changes to their own platform and people set the rules of that evolution. backfabric is meant to be developed this way.</p>
-    </article>
-  </div>
 </section>
 
 <section class="finale" aria-labelledby="finale-title">
@@ -299,7 +351,7 @@ preload:
   <div class="finale-inner">
     <h2 id="finale-title" class="display reveal">Your agents.<br><span class="sun">Your rules.</span></h2>
     <div class="cta">
-      <a class="btn btn-sun" href="{{ site.contact }}">Run a pilot with us</a>
+      <a class="btn btn-sun" href="{{ site.contact }}">Write to us</a>
       <a class="btn btn-glass" href="{{ site.org }}">backfabric on GitHub <span aria-hidden="true">↗</span></a>
     </div>
   </div>

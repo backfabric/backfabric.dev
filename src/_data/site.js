@@ -7,5 +7,5 @@ export default {
   contact: "mailto:hello@backfabric.dev",
   tagline: "open infrastructure for networks of AI agents",
   description:
-    "Run AI agents on any cloud or machine you have and join them into one network: each with its own identity and rights, talking over open protocols, every call recorded. Open source.",
+    "An open research lab building open infrastructure for networks of AI agents: run agents on any cloud or machine you have, each with its own identity and rights, every call recorded. Built in the open; findings published.",
 };
