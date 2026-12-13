@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <title>One printer, two reports: 50% and 75%</title>
+  <defs>
+    <linearGradient id="day" x2="0" y2="1">
+      <stop stop-color="#ffcf62"/><stop offset=".53" stop-color="#ff6656"/><stop offset="1" stop-color="#eb2383"/>
+    </linearGradient>
+    <linearGradient id="plastic" x2="0" y2="1">
+      <stop stop-color="#aefff2"/><stop offset="1" stop-color="#39c9ce"/>
+    </linearGradient>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <circle cx="3" cy="3" r="1.25" fill="#220e43"/>
+    </pattern>
+    <pattern id="vents" width="8" height="30" patternUnits="userSpaceOnUse">
+      <path d="M2 0v30" stroke="#220e43" stroke-width="4"/>
+    </pattern>
+    <path id="star" d="M0-28Q2-2 20 0Q2 2 0 28Q-2 2-20 0Q-2-2 0-28"/>
+    <g id="paper" stroke="#220e43" stroke-linejoin="round">
+      <path d="M6 7h190v256H6z" fill="#220e43" stroke-width="5"/>
+      <path d="M0 0h190v256H0z" fill="#fff9e5" stroke-width="5"/>
+      <path d="M17 19h53m11 0h12m63 0h17M17 33h156" stroke-width="5"/>
+      <path d="M17 132h156M17 146h66m10 0h80M17 160h97" stroke-width="4"/>
+      <path d="M18 174h154v57H18z" fill="url(#dots)" stroke="none" opacity=".35"/>
+    </g>
+  </defs>
+  <circle cx="323" cy="230" r="209" fill="url(#day)"/>
+  <path d="M100 289h440m-440 17h440m-410 24h380" fill="none" stroke="#fff4e6" stroke-width="4"/>
+  <path d="M98 344h452l-34 67H98z" fill="url(#dots)"/>
+  <g fill="#ff3867">
+    <use href="#star" transform="translate(102 100) scale(1.3)"/><use href="#star" transform="translate(67 132) scale(.52)"/>
+  </g>
+  <g fill="#16bcc1">
+    <use href="#star" transform="translate(528 51) scale(.65)"/><use href="#star" transform="translate(561 89)"/>
+  </g>
+  <g fill="#220e43" font-family="Helvetica Neue,Arial,sans-serif" font-size="80" font-weight="900" letter-spacing="-5" text-anchor="middle">
+    <g transform="translate(118 83) rotate(-10)">
+      <use href="#paper"/>
+      <rect x="17" y="90" width="156" height="24" fill="#ff879a"/>
+      <text x="93" y="112" textLength="151" lengthAdjust="spacingAndGlyphs">50%</text>
+    </g>
+    <g transform="translate(340 33) rotate(9)">
+      <use href="#paper"/>
+      <rect x="17" y="90" width="156" height="24" fill="#4ee6d4"/>
+      <text x="93" y="112" textLength="151" lengthAdjust="spacingAndGlyphs">75%</text>
+    </g>
+  </g>
+  <g stroke="#220e43" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M53 395h504l40 11-46 9H102z" fill="#220e43" stroke-width="5"/>
+    <path d="M55 276l62-51q6-6 17-6h405q13 0 13 13v105q0 12-9 19l-56 42H64z" fill="#7357b1" stroke-width="6"/>
+    <path d="M55 276l62-51q6-6 17-6h405q9 0 11 8l-62 51z" fill="#efffed" stroke-width="5"/>
+    <path d="M132 248l14-13h329l-14 13z" fill="#220e43" stroke-width="3"/>
+    <path d="M163 215l3 25h153l-4-24m-4-13-5 37h190l7-39" fill="#fff9e5" stroke-width="5"/>
+    <path d="M492 330l58-47v52q0 13-9 20l-49 36z" fill="url(#dots)" stroke="none"/>
+    <rect x="50" y="268" width="444" height="131" rx="15" fill="url(#plastic)" stroke-width="6"/>
+    <path d="M52 371h440v12q0 14-14 14H66q-14 0-14-14z" fill="#3b8cb8" stroke="none"/>
+    <path d="M51 369h442M65 280h414" fill="none" stroke-width="3"/>
+    <path d="M101 315h315v55H101z" fill="#291747" stroke-width="5"/>
+    <path d="M108 321h300v11H108z" fill="#0c0926" stroke="none"/>
+    <path d="M111 360h294" stroke="#9270c9" stroke-width="6"/>
+    <path d="M65 315h24v31H65z" fill="url(#vents)" stroke="none"/>
+    <rect x="427" y="290" width="50" height="62" rx="6" fill="#37205a" stroke-width="3"/>
+    <circle cx="452" cy="311" r="10" fill="#ff6256" stroke-width="3"/>
+    <path d="M441 336h8m9 0h5" stroke="#5af2cf" stroke-width="4"/>
+    <path d="M69 294h28m7 0h7" stroke-width="5"/>
+    <path d="M140 338h240q27 8 22 54t45 60H183q-36-12-29-58t-14-56z" fill="#fff9e5" stroke-width="5"/>
+    <path d="M145 342q22 11 13 48l241 4q5-37-20-52z" fill="#cba6d3" stroke="none"/>
+    <path d="M184 373h140m-141 13h172m-175 13h110m11 0h45m-165 13h182m-177 13h63" fill="none" stroke-width="4"/>
+    <path d="M462 452h58m-337 8h283M36 246l-17-11m26-2-6-13m536 36 24-7m-31-10 19-23" fill="none" stroke="#f44a74" stroke-width="5"/>
+  </g>
+  <g fill="#fff9e5"><use href="#star" transform="translate(490 275) scale(1.22)"/><use href="#star" transform="translate(70 382) scale(.73)"/></g>
+</svg>

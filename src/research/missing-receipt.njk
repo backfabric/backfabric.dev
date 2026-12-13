@@ -1,0 +1,25 @@
+---
+layout: question.njk
+tags: [question]
+number: "02"
+topic: Reliability
+title: "Should the agent try again?"
+description: "An agent sends 500 posters to print. The connection drops before the printer replies. The order is due in an hour."
+---
+<h2>Did the order go through?</h2>
+<p>The agent’s log ends with <code>Order 42: sent</code>. A coworker takes over and sees a button marked <strong>Retry</strong>. The printer treats every new submission as a separate order.</p>
+<p>What would you need to know before pressing it?</p>
+
+<details>
+  <summary>Compare two possible histories</summary>
+  <p><strong>The request was lost.</strong> Nothing reached the printer. Waiting indefinitely means missing the deadline.</p>
+  <p><strong>The reply was lost.</strong> The printer accepted the job. Another submission would order 500 extra posters.</p>
+  <p>The same log fits both histories. It tells you what left the agent, not what reached the queue.</p>
+</details>
+
+<h2>Leave the next agent a decision it can make</h2>
+<p>Record the order number and mark the outcome <strong>unknown</strong>. Look for an authoritative receipt from the printer. A confirmed rejection permits a new attempt. An accepted order needs no second submission. If the printer cannot resolve the question, send it to the operator with the deadline. An empty search alone proves neither case.</p>
+
+<h2>Would that help?</h2>
+<p>Give two groups of agents the same mix of lost requests and lost replies in a simulated print queue. Both groups can check receipts. One gets the usual log, the other also gets the explicit unknown state and the decision rule.</p>
+<p>Count duplicate orders, missed deadlines and calls to the operator. We expect fewer duplicates without more late jobs. If the agents simply stop submitting work and miss more deadlines, the rule fails that test.</p>

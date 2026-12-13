@@ -11,8 +11,10 @@ npm run build    # into _site/
 ```
 
 - `src/index.njk`: the home page.
-- `src/_data/status.js`: what runs in the first network, what is being built,
-  and what opens next. Only what has been seen working goes under `running`.
+- `src/research/`: the research index and fictional cases. New cases use
+  `question.njk`, the `question` tag and a two-digit `number` for display order.
+- `src/docs/`: the example network, roadmap and architecture. `src/_data/team.js`
+  supplies the map and permissions; `src/_data/opening.js` supplies the roadmap.
 - `src/_data/scene.js`: the artwork, drawn at build time from fixed seeds.
 
 The site makes no third-party requests and sets no cookies.

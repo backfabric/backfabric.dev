@@ -1,6 +1,6 @@
 // Client-side behaviour of backfabric.dev: the hero's picture moves in depth
 // with the scroll and the pointer, blocks come in as they are scrolled to,
-// the stack lights the layer being read, the terminal types. No dependencies,
+// the stack lights the layer being read. No dependencies,
 // and nothing newer than requestAnimationFrame. Every page reads the same
 // without it: the stylesheet hides nothing until the last line here has run.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -89,27 +89,6 @@ if (tower) {
     if (tower.dataset.active === nearest.dataset.layerText) return;
     tower.dataset.active = nearest.dataset.layerText;
     for (const layer of layers) layer.classList.toggle("is-active", layer === nearest);
-  });
-}
-
-// ---------- The terminal: commands are typed when it comes into view ----------
-
-for (const terminal of document.querySelectorAll("[data-typed]")) {
-  let delay = 300;
-  for (const line of terminal.querySelectorAll("[data-line]")) {
-    const typed = line.querySelector("[data-cmd]");
-    line.style.setProperty("--at", `${delay}ms`);
-    if (typed) {
-      const length = typed.textContent.length;
-      typed.style.setProperty("--n", length);
-      typed.style.setProperty("--for", `${length * 26}ms`);
-      delay += length * 26 + 380;
-    } else {
-      delay += 160;
-    }
-  }
-  onMove.push(() => {
-    if (terminal.getBoundingClientRect().top < innerHeight * 0.7) terminal.classList.add("is-typing");
   });
 }
 

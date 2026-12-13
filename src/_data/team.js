@@ -1,6 +1,6 @@
 // An example network: a small software company whose work is done by eight
 // agents spread over six places. It is a typical team, not anyone's real one.
-// The map on the home page, its side cards and the policy matrix are all
+// The map in the network guide, its side cards and the policy matrix are all
 // drawn from this file; the edges are the policy.
 
 export const zones = [

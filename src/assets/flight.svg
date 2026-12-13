@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="180" viewBox="0 0 640 180">
+  <defs>
+    <linearGradient id="vapour" x1="0" x2="1">
+      <stop stop-color="#ff92b2" stop-opacity="0"/>
+      <stop offset=".78" stop-color="#ffa394" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff6c7"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 146Q265 164 539 59Q274 171 0 165M60 174Q346 153 540 65Q361 155 60 177" fill="url(#vapour)"/>
+  <g transform="translate(574 48) rotate(-19)" fill="#271641">
+    <path d="M-36 0l-7-14h4l13 12 23-3-18-27 7 1L13-6h21q8 1 12 6Q36 5 16 5H8l-27 28h-7L-6 5l-24-2-12 6h-5z"/>
+    <path d="M-13-4l46-2 7 2-55 2zm-14 36L-9 5l2 1-18 26z" fill="#ffd4a8"/>
+    <path d="M27-5h7l5 2H28z" fill="#ff786b"/>
+    <path d="M-18-13h9v5h-8zm-3 26h9v5h-8z"/>
+  </g>
+</svg>

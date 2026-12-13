@@ -1,0 +1,55 @@
+---
+layout: base.njk
+theme: theme-dark
+bodyClass: manual
+title: Network guide
+description: Explore a fictional software team’s agent network. Follow a bug report from support to release and inspect each agent’s permissions.
+---
+{% from "art.njk" import strip %}
+<div class="sheet">
+  <header class="manual-head">
+    <div class="docs-hero" {{ strip(scene) }}>
+      <p class="eyebrow">Documentation</p>
+      <h1 class="display">Network guide</h1>
+    </div>
+    <nav aria-label="Documentation">
+      <ul class="doc-cards">
+        <li><a class="doc-card" href="#example"><span class="doc-card-title">Explore a team ↓</span><span class="doc-card-text">Follow one bug report through a network of agents.</span></a></li>
+        <li><a class="doc-card" href="/docs/architecture/"><span class="doc-card-title">Architecture →</span><span class="doc-card-text">See how permissions work across machines and models.</span></a></li>
+        <li><a class="doc-card" href="#opening"><span class="doc-card-title">Roadmap ↓</span><span class="doc-card-text">See what the lab plans to release and in what order.</span></a></li>
+      </ul>
+    </nav>
+  </header>
+<section id="example" class="section aura" style="--aura: rgb(47 243 224 / 0.1); --aura-x: 70%" aria-labelledby="example-title">
+  <div class="section-head reveal">
+    <p class="eyebrow">Interactive example</p>
+    <h2 id="example-title" class="display">From ticket <span class="sea">to release</span></h2>
+    <p class="intro">In this fictional team, Support can report a bug but cannot read the code. Select Support, then Coordinator and Developer. Follow the highlighted lines to see what each can reach. Who can approve the release?</p>
+  </div>
+  {% include "team-map.njk" %}
+</section>
+
+<section id="opening" class="section" aria-labelledby="opening-title">
+  <div class="section-head reveal">
+    <p class="eyebrow">Roadmap</p>
+    <h2 id="opening-title" class="display">What <span class="sea">opens next</span></h2>
+    <p class="intro">The proposed order of release, not a list of available downloads. Before sharing a component, we want to see it work in a real network and remove anything specific to that network.</p>
+  </div>
+  <div class="board">
+    {% for col in opening %}
+    <div class="column{% if loop.last %} full{% endif %} reveal" style="--c: {{ ['var(--teal)', 'var(--amber)', 'var(--violet)'][loop.index0] }}">
+      <h3>{{ col.title }} <span>{{ col.items.length }}</span></h3>
+      <ul>
+        {% for item in col.items %}
+        <li>
+          <p class="item-title">{{ item.title }}</p>
+          <p class="item-text">{{ item.text }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+</div>

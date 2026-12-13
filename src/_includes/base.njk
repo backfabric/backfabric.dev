@@ -38,12 +38,10 @@
   </a>
   <nav aria-label="Main">
     <ul>
-      <li class="away"><a href="/#problem">Why</a></li>
-      <li class="away"><a href="/#example">Example</a></li>
-      <li class="away"><a href="/#research">Research</a></li>
-      <li class="away"><a href="/#stack">Engineers</a></li>
-      <li><a href="/#start">Work with us</a></li>
-      <li><a class="pill" href="{{ site.org }}">GitHub</a></li>
+      <li><a href="/research/"{% if '/research/' in page.url %} aria-current="location"{% endif %}>Research</a></li>
+      <li><a href="/docs/"{% if '/docs/' in page.url %} aria-current="location"{% endif %}>Docs</a></li>
+      <li class="away"><a href="{{ site.org }}">GitHub <span aria-hidden="true">↗</span></a></li>
+      <li><a class="pill" href="/#start">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -52,8 +50,8 @@
 </main>
 <footer class="footer">
   <div class="footer-inner">
-    <p>backfabric is an independent open research lab founded by <a href="{{ site.author.url }}">{{ site.author.name }}</a>. Write to <a href="{{ site.contact }}">hello@backfabric.dev</a>. This site is free software under the <a href="{{ site.repo }}/blob/main/LICENSE">MIT license</a>; everything else lives on <a href="{{ site.org }}">GitHub</a> as it opens.</p>
-    <p class="fine">Built from the repository by CI. No cookies, no trackers, no third-party requests. Fonts under the SIL Open Font License 1.1: <a href="/assets/fonts/anton-OFL.txt">Anton</a>, <a href="/assets/fonts/inter-OFL.txt">Inter</a>, <a href="/assets/fonts/jetbrains-mono-OFL.txt">JetBrains Mono</a>.</p>
+    <p>backfabric · Independent research lab<br><a href="{{ site.contact }}">hello@backfabric.dev</a> · <a href="{{ site.org }}">GitHub</a></p>
+    <p class="fine">No cookies or trackers. <a href="{{ site.repo }}/blob/main/LICENSE">MIT license</a>.<br>Fonts under the SIL Open Font License: <a href="/assets/fonts/anton-OFL.txt">Anton</a>, <a href="/assets/fonts/inter-OFL.txt">Inter</a>, <a href="/assets/fonts/jetbrains-mono-OFL.txt">JetBrains Mono</a>.</p>
   </div>
 </footer>
 </body>

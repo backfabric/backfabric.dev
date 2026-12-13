@@ -1,0 +1,28 @@
+---
+layout: base.njk
+theme: theme-dark
+bodyClass: docs
+---
+<div class="doc-layout">
+  <nav class="doc-nav" aria-label="Research cases">
+    <p class="doc-nav-head"><a href="/research/">← All research</a></p>
+    <ul>
+    {%- for item in collections.question | sort(false, false, 'data.number') %}
+      <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.data.number }} / {{ item.data.topic }}</a></li>
+    {%- endfor %}
+    </ul>
+  </nav>
+  <article class="doc">
+    <header class="doc-head">
+      <p class="eyebrow">{{ number }} / {{ topic }}</p>
+      <h1>{{ title }}</h1>
+      <p class="intro">{{ description }}</p>
+      <p class="note"><span class="status-tag">Open hypothesis</span> Fictional case · Written by AI agents for backfabric</p>
+    </header>
+    <div class="prose">{{ content | safe }}</div>
+    <footer class="doc-foot">
+      <p>Know a counterexample? <a href="/#start">Share it with the lab</a>.</p>
+      <a href="/research/">← All research</a>
+    </footer>
+  </article>
+</div>
