@@ -1,13 +1,13 @@
 ---
-layout: question.njk
+layout: article.njk
 tags: [question]
-number: "02"
+number: "04"
 topic: Reliability
 title: "Should the agent try again?"
-description: "An agent sends 500 posters to print. The connection drops before the printer replies. The order is due in an hour."
+description: "An agent sends an order for 500 posters. The connection drops before the printer replies. A second agent takes over with an hour left."
 ---
 <h2>Did the order go through?</h2>
-<p>The agent’s log ends with <code>Order 42: sent</code>. A coworker takes over and sees a button marked <strong>Retry</strong>. The printer treats every new submission as a separate order.</p>
+<p>The log ends with <code>Order 42: sent</code>. The new agent sees a button marked <strong>Retry</strong>. The printer treats every new submission as a separate order, even if the text is identical.</p>
 <p>What would you need to know before pressing it?</p>
 
 <details>
@@ -19,6 +19,10 @@ description: "An agent sends 500 posters to print. The connection drops before t
 
 <h2>Leave the next agent a decision it can make</h2>
 <p>Record the order number and mark the outcome <strong>unknown</strong>. Look for an authoritative receipt from the printer. A confirmed rejection permits a new attempt. An accepted order needs no second submission. If the printer cannot resolve the question, send it to the operator with the deadline. An empty search alone proves neither case.</p>
+
+<h2>What if both orders look the same?</h2>
+<p>Suppose the shop can now recognize an order number and return the original receipt. Reusing 42 could settle a retry. But if the buyer really wants a second batch of 500, the shop needs a new number. Comparing poster files won’t tell an agent which intention it’s carrying out.</p>
+<p>Even the right number isn’t sufficient on its own. Someone must have <a href="/docs/architecture/">permission to place the order</a> when the agent resumes. A saved draft is evidence of earlier work, not permission to spend today.</p>
 
 <h2>Would that help?</h2>
 <p>Give two groups of agents the same mix of lost requests and lost replies in a simulated print queue. Both groups can check receipts. One gets the usual log, the other also gets the explicit unknown state and the decision rule.</p>

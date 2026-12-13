@@ -1,0 +1,24 @@
+<div class="proof">
+  <fieldset class="counter">
+    <legend class="label">Case 02 &nbsp;/&nbsp; Fictional print shop</legend>
+    <input type="radio" name="measure" id="first" checked>
+    <input type="radio" name="measure" id="done">
+    <ol class="jobs" aria-label="Four print jobs">
+      {% for job, status in { A: 'First try', B: 'First try', C: 'On retry', D: 'Cancelled' } %}
+      <li>
+        <svg viewBox="0 0 112 156" role="img" aria-label="Job {{ job }}"><use href="/assets/prints.svg#job-{{ job }}" width="112" height="156"/></svg>
+        {{ status }}
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="prompt">Which jobs count?</p>
+    <div class="measures">
+      <label for="first"><span>First try</span><strong>50%</strong></label>
+      <label for="done"><span>By closing time</span><strong>75%</strong></label>
+    </div>
+    <div class="explanation" aria-live="polite" aria-atomic="true">
+      <p class="on-first">2 of 4 jobs. The printer jammed on C and D.</p>
+      <p class="by-close">3 of 4 jobs. C printed on the second try.</p>
+    </div>
+  </fieldset>
+</div>

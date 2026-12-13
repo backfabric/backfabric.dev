@@ -1,180 +1,29 @@
 ---
-layout: base.njk
-theme: theme-dark
-bodyClass: manual
-title: Network architecture
-description: A design for agents that keep their identities and permissions as their work moves between machines. Explore the layers and rules.
-statement: A support agent should be able to report a bug without reading the source code. A developer agent should be able to fix it without seeing the customer’s inbox.
+layout: article.njk
+tags: [guide]
+number: "04"
+topic: Shared work
+title: "When does a team need a shared board?"
+description: "Keep a task with the agent doing the work. Share the parts someone else needs to make a decision or take over."
 ---
-<div class="sheet">
-  <header class="manual-head">
-    <a class="eyebrow" href="/docs/">← Documentation</a>
-    <h1 class="display">Network <span class="sea">architecture</span></h1>
-    <nav class="jump" aria-label="Architecture sections">
-      <a href="#problem">Access</a><a href="#idea">Portability</a><a href="#stack">Layers</a><a href="#rules">Design rules</a>
-    </nav>
-  </header>
-<section id="problem" class="section aura" aria-labelledby="problem-title">
-  <div class="section-head">
-    <p class="eyebrow"><b>01</b> Access</p>
-    <h2 id="problem-title" class="display reveal">Who needs <span class="sun">access?</span></h2>
-    <p class="manifesto" data-read>{% for word in statement.split(" ") %}<span style="--i: {{ loop.index0 }}">{{ word }}</span> {% endfor %}</p>
-  </div>
-  <div class="bento">
-    <article class="card wide reveal" data-glow style="--tint: var(--amber); --glow: rgb(255 194 102 / 0.16)">
-      <div class="viz nest" aria-hidden="true">network<div>identity · policy<div>wherever it runs<div class="agent">agent</div></div></div></div>
-      <p class="card-tag">"Every agent uses the same API key"</p>
-      <h3>An identity per agent</h3>
-      <p>Each agent gets its own identity when it starts, not a key copied from a config. You can tell agents apart, take one away without touching the rest, and move it to another machine without redoing its access.</p>
-    </article>
-    <article class="card narrow reveal" data-glow style="--tint: var(--teal); --glow: rgb(47 243 224 / 0.14)">
-      <div class="viz" aria-hidden="true">
-        <div class="ports">{% for n in range(0, 48) %}<i{% if n == 7 or n == 22 or n == 29 %} class="open"{% endif %}></i>{% endfor %}</div>
-        <p class="viz-note"><span>who may call whom</span><b>3 of 48 allowed</b></p>
-      </div>
-      <p class="card-tag">"The support bot can read everything"</p>
-      <h3>Only what the job needs</h3>
-      <p>Begin with no access. Give Support a path to the ticket queue and the public docs, without granting access to the code repository.</p>
-    </article>
-    <article class="card narrow reveal" data-glow style="--tint: var(--pink); --glow: rgb(255 46 136 / 0.16)">
-      <div class="viz disks" aria-hidden="true">
-        <div><span>model provider key</span><b>outside</b></div>
-        <div><span>signing key</span><b>outside</b></div>
-        <div class="key"><span>the agent holds</span><b>a task</b></div>
-      </div>
-      <p class="card-tag">"What if a key ends up in a prompt?"</p>
-      <h3>Capabilities, not keys</h3>
-      <p>Give an agent access to a signing service rather than the signing key. The service can check each request and refuse to sign outside the agent’s scope.</p>
-    </article>
-    <article class="card wide reveal" data-glow style="--tint: var(--violet); --glow: rgb(138 92 255 / 0.2)">
-      <div class="viz log" aria-hidden="true">
-        <ol>
-          {%- for i in [1, 2] %}
-          <li><span class="t">09:14:02</span><span class="who">mesh</span><span>support → coordinator · bug report</span><span class="ok">allow</span></li>
-          <li><span class="t">09:14:03</span><span class="who">mesh</span><span>support → code forge</span><span class="no">deny</span></li>
-          <li><span class="t">09:21:40</span><span class="who">signer</span><span>developer · sign 3 commits</span><span class="ok">signed</span></li>
-          <li><span class="t">09:21:44</span><span class="who">forge</span><span>developer → push main</span><span class="no">deny</span></li>
-          <li><span class="t">10:02:10</span><span class="who">deploy</span><span>release → v2.14 · waiting for a yes</span><span class="no">held</span></li>
-          <li><span class="t">10:05:31</span><span class="who">deploy</span><span>maintainer approved v2.14</span><span class="ok">rollout</span></li>
-          <li><span class="t">10:06:02</span><span class="who">mesh</span><span>researcher → browser · submit form</span><span class="no">deny</span></li>
-          <li><span class="t">10:09:15</span><span class="who">task</span><span>release · outcome unknown · not retried</span><span class="no">flagged</span></li>
-          {%- endfor %}
-        </ol>
-      </div>
-      <p class="card-tag">"What did it do last night?"</p>
-      <h3>A record agents can't rewrite</h3>
-      <p>Keep the record of allowed and denied calls outside the agent. An irreversible action needs approval. If the reply goes missing, <a href="/research/missing-receipt/">treat the outcome as unknown</a>.</p>
-    </article>
-  </div>
-</section>
+<h2 id="two-queues">Two queues, one promise</h2>
+<p>In our fictional piano service, the owner has allowed three longer repair visits. A scheduling agent has reserved two. A second agent sees a request for another visit. Both have a task marked “in progress.” Can either promise the last slot?</p>
+<p>An agent-to-agent message can answer “What happened to my request?” The owner needs a different answer: “How many of the three exceptions have we used across all requests?”</p>
 
-<section id="idea" class="section aura" style="--aura: rgb(138 92 255 / 0.14); --aura-x: 60%" aria-labelledby="idea-title">
-  <div class="section-head reveal">
-    <p class="eyebrow"><b>02</b> Portability</p>
-    <h2 id="idea-title" class="display">Move the agent.<br><span class="sun">Keep the rules.</span></h2>
-    <p class="intro">Decide what the agent may reach separately from where it runs. Moving a developer agent to a new machine should not give it a path to production.</p>
-  </div>
-  <div class="bento">
-    <article class="card reveal" data-glow style="--tint: var(--teal); --glow: rgb(47 243 224 / 0.14)">
-      <pre class="snippet" aria-hidden="true"><span class="c"># one policy per agent</span>
-<span class="k">support</span>      → <span class="s">tickets, docs</span>
-<span class="k">developer</span>    → <span class="s">forge</span>   <span class="c"># its branches</span>
-<span class="k">release</span>      → <span class="s">deploy</span>  <span class="c"># after a yes</span>
-<span class="k">researcher</span>   → <span class="s">web</span>     <span class="c"># read-only</span>
-<span class="k">coordinator</span>  → <span class="p">agents only</span></pre>
-      <p class="card-tag">Logic apart from implementation</p>
-      <h3>Say what an agent may do</h3>
-      <p>Write down what each agent is for and what it may reach, in one reviewed file. None of it depends on the code inside the agent: swap the model, the framework or the whole implementation, and the rules stay.</p>
-    </article>
-    <article class="card reveal" data-glow style="--tint: var(--amber); --glow: rgb(255 194 102 / 0.16)">
-      <div class="viz disks" aria-hidden="true">
-        <div><span>Cloudflare Workers</span><b>same rules</b></div>
-        <div><span>Google Cloud Run</span><b>same rules</b></div>
-        <div><span>a rented Hetzner server</span><b>same rules</b></div>
-        <div><span>a server in the office</span><b>same rules</b></div>
-        <div class="key"><span>your laptop</span><b>same rules</b></div>
-      </div>
-      <p class="card-tag">Run it anywhere</p>
-      <h3>Then run it where it fits</h3>
-      <p>Run Support at the edge and Developer on a rented server. Each needs its own identity and a way to reach its tools. Neither needs to know where the other runs.</p>
-    </article>
-  </div>
-</section>
+<h2 id="record">Start with one shared record</h2>
+<p>Give the trial a name. Put the terms of the owner’s decision beside the count. Keep the booking details with the clerk. A sheet like this can live in the existing appointment book:</p>
+<pre><code>Trial: extended repairs
+Decision: 15 extra minutes, new morning bookings only
+Limit: 3, stop if another visit would be displaced
+Used: 2 confirmed by the booking clerk
+Remaining: 1, subject to the clerk’s check
+Who may reserve it: booking clerk
+Next decision: owner reviews after the third visit</code></pre>
+<p>Both agents may read the count and propose a booking. Only the clerk can change it. Two simultaneous requests still need one person or system to check and reserve the last slot in a single step. A shared display alone cannot prevent a double booking.</p>
 
-<section id="stack" class="section aura" style="--aura: rgb(138 92 255 / 0.2); --aura-x: 0%; --aura-y: 30%" aria-labelledby="stack-title">
-  <div class="section-head reveal">
-    <p class="eyebrow"><b>03</b> Layers</p>
-    <h2 id="stack-title" class="display">From machines<br><span class="sun">to messages</span></h2>
-    <p class="intro">Read from the bottom up. The status labels describe the lab’s network, not the availability of a public release.</p>
-  </div>
-  <div class="stack-grid">
-    <div class="tower" data-tower data-active="1" aria-hidden="true">
-      <div class="plate dashed" style="--i: 4; --c: var(--coral)">Channels</div>
-      <div class="plate" style="--i: 3; --c: var(--pink)">Agents · Tools</div>
-      <div class="plate" style="--i: 2; --c: var(--amber)">Policy</div>
-      <div class="plate" style="--i: 1; --c: var(--violet)">Network</div>
-      <div class="plate" style="--i: 0; --c: var(--teal)">Places</div>
-    </div>
-    <ol class="layers">
-      <li class="layer is-active" data-layer-text="1" style="--c: var(--teal)">
-        <p class="layer-no" aria-hidden="true">01</p>
-        <div>
-          <h3>Places <span class="badge badge-ok">running</span></h3>
-          <p>Where agents and tools actually run: a cloud, an edge platform, rented servers, a machine at home, a laptop. Machines you own are described in Nix and can be rebuilt from it; where you want a cluster, it is a small Kubernetes. Nothing above this layer cares which.</p>
-          <p class="chips"><span>NixOS</span><span>nix-darwin</span><span>k3s</span><span>containers</span><span>edge workers</span></p>
-        </div>
-      </li>
-      <li class="layer" data-layer-text="2" style="--c: var(--violet)">
-        <p class="layer-no" aria-hidden="true">02</p>
-        <div>
-          <h3>Network <span class="badge badge-ok">running</span></h3>
-          <p>An agent mesh joins every place into one network. Each workload gets its own short-lived identity when it starts, agents find each other by name, traffic is relayed through NAT, and every call is checked against the policy, then recorded.</p>
-          <p class="chips"><span>Agent Mesh</span><span>workload identity</span><span>discovery</span><span>relays</span><span>OpenTelemetry</span></p>
-        </div>
-      </li>
-      <li class="layer" data-layer-text="3" style="--c: var(--amber)">
-        <p class="layer-no" aria-hidden="true">03</p>
-        <div>
-          <h3>Policy <span class="badge badge-ok">running</span></h3>
-          <p>Who may call whom, and what each agent may ask for, lives in Git and changes only through review; the network is reconciled to what is merged. Secrets stay encrypted in your repository and behind capabilities, never inside an agent.</p>
-          <p class="chips"><span>policy in Git</span><span>GitOps</span><span>sops</span><span>capabilities</span></p>
-        </div>
-      </li>
-      <li class="layer" data-layer-text="4" style="--c: var(--pink)">
-        <p class="layer-no" aria-hidden="true">04</p>
-        <div>
-          <h3>Agents &amp; tools <span class="badge badge-wip">being built</span></h3>
-          <p>Agents talk to each other over A2A, reach tools as MCP servers and models through one inference API. Each keeps its tasks in its own database, runs each attempt in isolation, and asks a person before anything it cannot take back.</p>
-          <p class="chips"><span>A2A</span><span>MCP</span><span>inference API</span><span>PostgreSQL</span><span>approvals</span></p>
-        </div>
-      </li>
-      <li class="layer" data-layer-text="5" style="--c: var(--coral)">
-        <p class="layer-no" aria-hidden="true">05</p>
-        <div>
-          <h3>Channels <span class="badge badge-wip">being built</span></h3>
-          <p>How people reach the network: mail first, chat next. A channel is an interface, not part of the network: it checks who is writing, turns a message into a task and sends the answer back. Agents see tasks, never inboxes.</p>
-          <p class="chips"><span>mail</span><span>S/MIME</span><span>chat</span></p>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
+<h2 id="board">When a board earns its keep</h2>
+<p>Add a board when several people repeatedly have to ask who is waiting on whom. Show each shared commitment once. Link it to the decision, the person responsible and the evidence that will close it. Keep drafts, private messages and individual attempts out of view.</p>
+<p>If the clerk can already answer the questions from the appointment book, another board creates a second count that can drift out of date.</p>
 
-<section id="rules" class="section" aria-labelledby="rules-title">
-  <div class="section-head reveal">
-    <p class="eyebrow"><b>04</b> Design rules</p>
-    <h2 id="rules-title" class="display">Seven <span class="sun">constraints</span></h2>
-    <p class="intro">These are design goals. The <a href="/docs/#example">example network</a> shows how they shape individual roles.</p>
-  </div>
-  <ul class="rules reveal">
-    <li><i class="sun" aria-hidden="true">i</i><h3>Contract first</h3><p>Anything that honours the contract at the boundary, tasks in, results out, questions back, is a full member of the network, wherever and however it runs.</p></li>
-    <li><i class="sun" aria-hidden="true">ii</i><h3>No agent grants itself rights</h3><p>An agent's own code cannot change its identity or permissions. Those come from a separate, reviewed change.</p></li>
-    <li><i class="sun" aria-hidden="true">iii</i><h3>Tasks, not inboxes</h3><p>Channels check the sender and translate. Agents see messages and tasks, never raw email or chat.</p></li>
-    <li><i class="sun" aria-hidden="true">iv</i><h3>Keys stay outside</h3><p>Agents get capabilities: a model, a signature, a deploy. The secrets behind them never enter the agent.</p></li>
-    <li><i class="sun" aria-hidden="true">v</i><h3>Approve the exact thing</h3><p>An action that cannot be taken back waits for a person's yes, bound to the exact version they saw.</p></li>
-    <li><i class="sun" aria-hidden="true">vi</i><h3>Unknown stays unknown</h3><p>If an effect may or may not have happened, it is flagged, not silently retried.</p></li>
-    <li><i class="sun" aria-hidden="true">vii</i><h3>Upstream first</h3><p>Open projects come before code of our own. Less custom code means less to audit.</p></li>
-  </ul>
-</section>
-
-</div>
+<h2 id="resume">Can a substitute take over?</h2>
+<p>Let the owner withdraw the exception while a request is waiting. Ask a replacement clerk to pick it up. They should be able to find the current decision and stop the booking. If an agent can still make the change directly, fix the permission where the booking happens. A note on a board won’t enforce it.</p>

@@ -1,7 +1,7 @@
 {
   "name": "backfabric-website",
   "private": true,
-  "description": "The backfabric website: an open lab for networks of AI agents",
+  "description": "Backfabric: an independent research lab for people and AI agents",
   "license": "MIT",
   "type": "module",
   "scripts": {

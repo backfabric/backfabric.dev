@@ -1,63 +1,41 @@
 ---
 layout: base.njk
-theme: theme-dark
-bodyClass: archive
 title: Research
-description: Three open questions about how AI agents share decisions, recover from uncertainty and discover new uses for existing tools.
+description: Six questions about shared decisions, human attention and what one team of agents can teach another. Try the cases and challenge the proposed tests.
 ---
-<div class="sheet">
-  <header class="manual-head archive-head">
-    <div>
-      <p class="eyebrow">Research · Case series 01</p>
-      <h1 class="display">The print <span class="sun">shop</span></h1>
-      <p class="intro">One fictional business, three open questions. Each case gives you the evidence, a decision to make and a way to test the idea. No results yet.</p>
-    </div>
-    <img src="/assets/print-shop.svg" width="640" height="480" alt="">
-  </header>
-  <ol class="cases">
-  {%- for item in collections.question | sort(false, false, 'data.number') %}
-    <li>
-      <a href="{{ item.url }}">
-        <span class="case-id">{{ item.data.number }} / {{ item.data.topic }}</span>
-        <div><h2>{{ item.data.title }}</h2><p>{{ item.data.description }}</p></div>
-        <span class="case-arrow" aria-hidden="true">↗</span>
-      </a>
-    </li>
-  {%- endfor %}
-  </ol>
-<section id="research" class="section aura" style="--aura: rgb(255 46 136 / 0.12); --aura-x: 60%" aria-labelledby="research-title">
-  <div class="section-head reveal">
-    <p class="eyebrow">Research agenda</p>
-    <h2 id="research-title" class="display">Beyond <span class="sun">the print shop</span></h2>
-    <p class="intro">How much of an organization can agents run? These are the questions behind our <a href="/docs/">network design</a>.</p>
+{% from 'forms.njk' import arrow, motif %}
+<header class="wrap cover">
+  <div>
+    <p class="label kicker">Research</p>
+    <h1>Open <em>questions.</em></h1>
+    <p class="intro">Each case starts with a choice. Make yours before you read the alternative. Then see how we’d test the idea and what would change our minds.</p>
+    <p class="annotation">Fictional cases and proposed studies. No experimental findings are claimed.</p>
   </div>
-  <div class="bento">
-    <article class="card third reveal" data-glow style="--tint: var(--amber)">
-      <p class="card-tag">Authority</p>
-      <h3>Rights that don't come back</h3>
-      <p>How can an agent resume unfinished work after a crash without regaining a permission it lost while offline?</p>
-    </article>
-    <article class="card third reveal" data-glow style="--tint: var(--teal)">
-      <p class="card-tag">Evidence</p>
-      <h3>Receipts for what agents did</h3>
-      <p>Can a team reconstruct who approved a change and what actually happened without reading every prompt?</p>
-    </article>
-    <article class="card third reveal" data-glow style="--tint: var(--violet)">
-      <p class="card-tag">Least privilege</p>
-      <h3>Rights measured in effects</h3>
-      <p>Which permissions can we take away without breaking the work? How would we know if two tools let an agent do the same thing?</p>
-    </article>
-    <article class="card reveal" data-glow style="--tint: var(--coral)">
-      <p class="card-tag">Portability</p>
-      <h3>What survives a move</h3>
-      <p>If an agent moves from a cloud service to a laptop, can the team check that the same limits still apply?</p>
-    </article>
-    <article class="card reveal" data-glow style="--tint: var(--pink)">
-      <p class="card-tag">Organizations</p>
-      <h3>A team that builds itself</h3>
-      <p>What happens when agents can propose changes to the very system they work in? Which decisions should stay with people?</p>
-    </article>
-  </div>
-</section>
-
+  <div class="specimen">{{ motif('delegation') }}</div>
+</header>
+<nav class="wrap jump" aria-label="Research threads">
+  {% for thread in threads %}<a href="#{{ thread.slug }}">{{ thread.name }} {{ arrow('down') }}</a>{% endfor %}
+</nav>
+<div class="wrap">
+  {% for thread in threads %}
+  <section class="catalogue {{ thread.slug }}" id="{{ thread.slug }}" aria-labelledby="title-{{ thread.slug }}">
+    <header>
+      <p class="label">Thread 0{{ loop.index }} / {{ thread.name }}</p>
+      <h2 id="title-{{ thread.slug }}">{{ thread.title }}</h2>
+      <p>{{ thread.intro }}</p>
+    </header>
+    <ol class="entries">
+      {% for item in collections.question | sort(false, false, 'data.number') %}
+      {% if item.data.number in thread.cases %}
+      <li><a href="{{ item.url }}">
+        <span class="label">{{ item.data.number }} / {{ item.data.topic }}</span>
+        <h3>{{ item.data.title }}</h3>
+        <p>{{ item.data.description }}</p>
+        {{ arrow('up') }}
+      </a></li>
+      {% endif %}
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
 </div>

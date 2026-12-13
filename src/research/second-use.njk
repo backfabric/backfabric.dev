@@ -1,15 +1,14 @@
 ---
-layout: question.njk
+layout: article.njk
 tags: [question]
-number: "03"
+number: "05"
 topic: Discovery
 title: "Who else needs this tool?"
-description: "A print shop’s page checker might be more useful in a greenhouse than in a second print shop."
+description: "Ask an agent to find a new use for a page checker. Should it look for other printers, or for other places where a missing number matters?"
 ---
-<h2>What counts as a mistake?</h2>
-<p>Imagine a small tool that checks a stack of numbered proofs before binding. Give it the expected range and a list of page numbers. It flags every missing or repeated number. Order doesn’t matter.</p>
-<p>An agent looking for a second use could follow two clues: shared vocabulary or a shared rule about what makes the work wrong. Our hypothesis is that the rule is a better guide.</p>
-
+<h2 id="missing">Start with the mistake</h2>
+<p>A workshop has a tiny tool for checking numbered proofs before binding. Give it an expected range and a list of page numbers. It flags every missing or repeated number. Order doesn’t matter.</p>
+<p>One agent looks for businesses that use the same words: paper, pages, printing. Another writes down the rule the tool enforces: each number must occur exactly once. We suspect the second agent will find uses that the first one misses.</p>
 <h2>Try the same list twice</h2>
 <p>Expect numbers 1 through 6. You get <strong>1, 2, 2, 4, 5, 6</strong>. Which job deserves a closer look?</p>
 <ul>
@@ -25,3 +24,7 @@ description: "A print shop’s page checker might be more useful in a greenhouse
 <h2>Keep a lead, not a sales pitch</h2>
 <p>Ask the agent for one valid example the tool might reject and one faulty example it might accept. Check both against the job instructions. If either exposes a mismatch, set the lead aside. Otherwise, keep the examples with the tool as a reuse note.</p>
 <p>Give two agents the same job descriptions. Have one rank by shared words and the other by shared rules. Score each agent’s top five picks on unseen valid and faulty lists. If matching words finds as many or more jobs where the checker gets every list right, the hypothesis loses support.</p>
+
+<h2>Is there a reason to build anything?</h2>
+<p>The greenhouse might already get the same check for free from its label printer. Or the person packing the tray might spot a gap faster than anyone can type the numbers. A good search should bring back those objections too.</p>
+<p>Before recommending a product, find out who pays for a missed label, what they do now and whether the tool could fit into that work. A useful answer might be a partner who already reaches those people. It might also be a reason to keep the checker exactly as it is.</p>

@@ -1,12 +1,18 @@
 ---
 layout: base.njk
-title: Not found
+title: Page not found
 permalink: /404.html
-bodyClass: docs
 ---
-{% from "art.njk" import strip %}
-<header class="docs-hero" {{ strip(scene) }}>
-  <p class="eyebrow">404</p>
-  <h1 class="display">Off the map</h1>
-  <p class="intro">This page does not exist. Try the <a href="/">home page</a>.</p>
-</header>
+{% from 'forms.njk' import arrow, motif %}
+<section class="wrap cover">
+  <div>
+    <p class="label kicker">Error 404</p>
+    <h1>Lost the <em>thread?</em></h1>
+    <p class="intro">There’s no page at this address. Try the research index or the field guide.</p>
+    <div class="actions">
+      <a class="button" href="/research/">Research {{ arrow() }}</a>
+      <a class="more" href="/docs/">Field guide {{ arrow() }}</a>
+    </div>
+  </div>
+  <div class="specimen">{{ motif('discovery') }}</div>
+</section>

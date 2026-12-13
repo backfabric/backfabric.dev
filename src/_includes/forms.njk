@@ -1,0 +1,11 @@
+{% macro wordmark() -%}
+<a class="brand" href="/" aria-label="Backfabric home"><svg viewBox="0 0 9981 1582" aria-hidden="true"><use href="/assets/wordmark.svg#name"/></svg></a>
+{%- endmacro %}
+
+{% macro arrow(dir = 'forward') -%}
+<svg class="arrow {{ dir }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7.5-8 8 8-8 8"/></svg>
+{%- endmacro %}
+
+{% macro motif(name) -%}
+<svg class="motif" viewBox="0 0 320 140" aria-hidden="true"><use width="320" height="140" href="/assets/prints.svg#{{ name }}"/></svg>
+{%- endmacro %}

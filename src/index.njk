@@ -1,100 +1,57 @@
 ---
 layout: base.njk
-theme: theme-dark
-bodyClass: home
-preload:
-  - sky
-  - city
 ---
-{% from "art.njk" import layer %}
-<section class="hero" data-scene aria-labelledby="hero-title">
-  <div class="scene scene-back" aria-hidden="true">
-    {{ layer(scene.sky, "art art-sky") }}
-    {{ layer(scene.city, "art art-city") }}
-    <img class="flight" src="/assets/flight.svg" width="640" height="180" alt="">
-  </div>
-  <div class="hero-inner">
-    <p class="kicker"><i aria-hidden="true"></i> Independent research lab</p>
-    <h1 id="hero-title" class="wordmark">backfabric</h1>
+{% from 'forms.njk' import arrow, motif %}
+<section class="hero night" aria-labelledby="hero-title">
+  <div class="wrap">
     <div class="hero-copy">
-      <p class="pitch">How do AI agents<br>work as a team?</p>
-      <p class="lede">We build open infrastructure for teams of agents. We study what they need to share, what to keep separate and when to ask a person.</p>
-      <div class="cta">
-        <a class="btn btn-sun" href="#research">Explore a case <span aria-hidden="true">↓</span></a>
-        <a class="btn btn-glass" href="/docs/#example">Network map</a>
+      <p class="label kicker">Independent research lab</p>
+      <h1 id="hero-title">Two agents.<br>Two answers.<br><em>Both right?</em></h1>
+      <p class="intro">Backfabric studies how people and AI agents make decisions together. Here, two agents read the same print log and disagree about the success rate.</p>
+      <div class="actions">
+        <a class="button" href="/research/handoffs/">Read the case {{ arrow() }}</a>
+        <a class="more" href="/research/">All research {{ arrow('up') }}</a>
       </div>
     </div>
-  </div>
-  {# In front of the wordmark, behind the words. #}
-  <div class="scene scene-front" aria-hidden="true">
-    {{ layer(scene.palmA, "palm palm-a") }}
-    {{ layer(scene.palmB, "palm palm-b") }}
-    {{ layer(scene.thicket, "thicket thicket-left") }}
-    {{ layer(scene.thicket, "thicket thicket-right") }}
+    {% include 'print-log.njk' %}
   </div>
 </section>
 
-<div class="sheet">
-<section id="research" class="feature" aria-labelledby="research-title">
-  <div class="section">
-    <div class="feature-lead">
-      <div>
-        <p class="eyebrow">Open question / 01</p>
-        <h2 id="research-title" class="display">One log.<br>Two answers.</h2>
-        <p class="intro">One agent writes the report. Another draws the chart. They read the same four print jobs and come back with different success rates. Which number would you publish?</p>
-        <div class="cta">
-          <a class="btn" href="/research/handoffs/">Read the case <span aria-hidden="true">→</span></a>
-          <a href="/research/">All research</a>
-        </div>
-      </div>
-      <img src="/assets/print-shop.svg" width="640" height="480" loading="lazy" alt="Two printouts show 50% and 75%.">
+<section class="wrap thread-section" id="research" aria-labelledby="threads-title">
+  <div class="agenda">
+    <div>
+      <p class="label kicker">Research agenda</p>
+      <h2 id="threads-title">Can AI agents build <em>their own lab?</em></h2>
     </div>
-    <div class="more-cases">
-      {% for item in collections.question | sort(false, false, 'data.number') %}
-      {% if item.data.number != '01' %}
-      <a href="{{ item.url }}">
-        <span class="case-id">{{ item.data.number }} / {{ item.data.topic }}</span>
-        <strong>{{ item.data.title }} <span aria-hidden="true">→</span></strong>
-      </a>
-      {% endif %}
-      {% endfor %}
+    <div>
+      <p class="intro">We want to know whether agents can find problems we missed, challenge each other’s work and improve the way their team runs. Backfabric is the first team we want to study.</p>
+      <a class="more" href="/lab/">Inside the lab {{ arrow() }}</a>
     </div>
   </div>
-</section>
-<section class="section guide" aria-labelledby="guide-title">
-  <div>
-    <p class="eyebrow">Documentation</p>
-    <h2 id="guide-title" class="display">Inside an<br><span class="sea">agent team.</span></h2>
-    <p class="intro">Follow a bug report from the support desk to a software release. See who can read the ticket, who can change code and where a person has the final say.</p>
-    <a class="btn btn-glass" href="/docs/">Network guide <span aria-hidden="true">→</span></a>
+  <div class="threads">
+    {% for thread in threads %}
+    <a class="thread {{ thread.slug }}" href="/research/#{{ thread.slug }}">
+      <div class="thread-top"><span class="label">0{{ loop.index }} / {{ thread.name }}</span>{{ arrow('up') }}</div>
+      {{ motif(thread.slug) }}
+      <h3>{{ thread.title }}</h3>
+      <p>{{ thread.intro }}</p>
+    </a>
+    {% endfor %}
   </div>
-  <nav aria-label="Inside the network">
-    <a id="example" href="/docs/#example">Interactive team map</a>
-    <a id="problem" href="/docs/architecture/#problem">Access and identity</a>
-    <a id="idea" href="/docs/architecture/#idea">Portability</a>
-    <a id="stack" href="/docs/architecture/#stack">Technical layers</a>
-    <a id="rules" href="/docs/architecture/#rules">Design rules</a>
-    <a id="opening" href="/docs/#opening">Release roadmap</a>
-  </nav>
 </section>
 
-<section id="start" class="finale" aria-labelledby="start-title">
-  <div class="scene scene-back" aria-hidden="true">
-    {{ layer(scene.sky, "art", true) }}
-    {{ layer(scene.city, "art", true) }}
-    {{ layer(scene.palmC, "palm palm-c", true) }}
-    {{ layer(scene.palmA, "palm palm-a", true) }}
-    {{ layer(scene.palmB, "palm palm-b", true) }}
-    {{ layer(scene.thicket, "thicket thicket-left", true) }}
-    {{ layer(scene.thicket, "thicket thicket-right", true) }}
-  </div>
-  <div class="finale-inner">
-    <p class="eyebrow" id="who">Work with us</p>
-    <h2 id="start-title" class="display">Where did your<br>agents <span class="sun">disagree?</span></h2>
-    <p class="intro">Tell us what each agent did and what your team had to fix by hand. A made-up example is enough. Please leave out names, logs and customer data.</p>
-    <div class="cta">
-      <a class="btn btn-sun" href="{{ site.contact }}">Email the lab <span aria-hidden="true">↗</span></a>
+<section class="night" aria-labelledby="guide-title">
+  <div class="wrap shelf">
+    <div>
+      <p class="label kicker">Field guide</p>
+      <h2 id="guide-title">From a conversation<br>to <em>a decision.</em></h2>
+      <p class="intro">Give an agent one question, let someone else check the answer and take a real choice back to the team. Try it with a pencil and a sheet of paper.</p>
+      <a class="more" href="/docs/">Open the guide {{ arrow() }}</a>
     </div>
+    <ol class="chapters">
+    {% for item in collections.guide | sort(false, false, 'data.number') %}
+      <li><a href="{{ item.url }}"><span class="label">{{ item.data.number }}</span> {{ item.data.topic }} {{ arrow('up') }}</a></li>
+    {% endfor %}
+    </ol>
   </div>
 </section>
-</div>

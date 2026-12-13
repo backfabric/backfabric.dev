@@ -1,0 +1,46 @@
+---
+layout: base.njk
+---
+{% from 'forms.njk' import arrow, motif %}
+{% set guide = 'guide' in tags %}
+{% set section = 'Field guide' if guide else 'Research' %}
+{% set root = '/docs/' if guide else '/research/' %}
+{% set series = (collections.guide if guide else collections.question) | sort(false, false, 'data.number') %}
+<article class="wrap article">
+  <header class="article-head">
+    <div>
+      <p class="label trail"><a href="{{ root }}">{{ section }}</a> / {{ number }} &nbsp; {{ topic }}</p>
+      <h1>{{ title }}</h1>
+      <p class="intro">{{ description }}</p>
+    </div>
+    {% if guide %}
+    {{ motif('guide') }}
+    {% else %}
+    {% for thread in threads %}{% if number in thread.cases %}{{ motif(thread.slug) }}{% endif %}{% endfor %}
+    {% endif %}
+  </header>
+  <div class="reader">
+    <nav aria-label="{{ section }} index">
+      <a class="label" href="{{ root }}">{{ arrow('back') }} {{ section }}</a>
+      <ol>
+        {% for item in series %}
+        <li><a href="{{ item.url }}" {% if item.url == page.url %}aria-current="page"{% endif %}><span>{{ item.data.number }}</span> {{ item.data.topic }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+    <div>
+      <p class="annotation">{% if guide %}Worked example · Fictional business{% else %}Open question · Fictional case · Proposed test{% endif %}</p>
+      <div class="prose">{{ content | safe }}</div>
+      <footer class="endnote">
+        {% set next = series[number | int] %}
+        {% if next %}
+        <a href="{{ next.url }}"><span class="label">Next in {{ section }}</span>{{ next.data.title }} {{ arrow() }}</a>
+        {% elif guide %}
+        <a href="/research/"><span class="label">Continue with the research</span>Explore the questions behind the guide {{ arrow() }}</a>
+        {% else %}
+        <a href="/docs/"><span class="label">Try it with your team</span>Open the field guide {{ arrow() }}</a>
+        {% endif %}
+      </footer>
+    </div>
+  </div>
+</article>

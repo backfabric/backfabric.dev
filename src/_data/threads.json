@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "coordination",
+    "name": "Coordination",
+    "title": "Everyone has an agent. Who has the whole picture?",
+    "intro": "One person approves a paragraph. Another turns it into a rule. We want to know which decisions need a shared record and which assumptions slipped in along the way.",
+    "cases": ["01", "02"]
+  },
+  {
+    "slug": "delegation",
+    "name": "Delegation",
+    "title": "When should an agent interrupt you?",
+    "intro": "A team needs room to think. An agent needs room to act. What should wait for the next review, and what would the team lose by waiting?",
+    "cases": ["03", "04"]
+  },
+  {
+    "slug": "discovery",
+    "name": "Discovery",
+    "title": "Can agents find work nobody asked for?",
+    "intro": "A tool built for one job may solve a problem in a different field. Can an agent spot that connection, challenge it and teach another team how to use it?",
+    "cases": ["05", "06"]
+  }
+]

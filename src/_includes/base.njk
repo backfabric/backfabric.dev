@@ -1,57 +1,65 @@
 <!doctype html>
-<html lang="en" class="{{ theme or 'theme-auto' }}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }} · {{ site.tagline }}{% endif %}</title>
 <meta name="description" content="{{ description or site.description }}">
-<meta name="color-scheme" content="{{ 'dark' if theme == 'theme-dark' else 'dark light' }}">
-{%- if theme == 'theme-dark' %}
-<meta name="theme-color" content="#07051a">
-{%- else %}
-<meta name="theme-color" content="#faf6f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#07051a" media="(prefers-color-scheme: dark)">
-{%- endif %}
+<meta name="theme-color" content="{% if page.url == '/' %}#07080a{% else %}#f8f6ef{% endif %}">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ title or (site.name + ' · ' + site.tagline) }}">
 <meta property="og:description" content="{{ description or site.description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="{{ 'article' if tags else 'website' }}">
+{% if page.url == '/' or page.url == '/research/handoffs/' %}
+<meta property="og:image" content="{{ site.url }}/assets/print-study.png">
+<meta property="og:image:alt" content="Backfabric: two agents read one print log. Half the jobs printed on the first try. Three quarters printed by closing time.">
+{% else %}
+<meta property="og:image" content="{{ site.url }}/assets/lab.png">
+<meta property="og:image:alt" content="Backfabric research agenda: Can AI agents build their own lab?">
+{% endif %}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-{%- for name in preload %}
-<link rel="preload" href="{{ scene[name].src }}" as="image" type="image/svg+xml">
-{%- endfor %}
 <link rel="stylesheet" href="{{ assets.css }}">
 <script type="module" src="{{ assets.js }}"></script>
 </head>
-<body class="{{ bodyClass }}">
+<body>
+{% from 'forms.njk' import arrow, wordmark %}
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar" data-bar>
-  <a class="brand" href="/" aria-label="backfabric home">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="weft" x1="0" x2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset="1" stop-color="#ffc266"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#151036"/><path d="M11 5v22M21 5v22" stroke="#2ff3e0" stroke-width="4"/><path d="M5 10h22M5 22h22M5 16h4M13 16h6M23 16h4" stroke="url(#weft)" stroke-width="4"/><path d="M11 20v4M21 8v4" stroke="#2ff3e0" stroke-width="4"/></svg>
-    <span>backfabric</span>
-  </a>
+{% if page.url == '/' %}<div class="night">{% endif %}
+<header class="bar wrap">
+  {{ wordmark() }}
   <nav aria-label="Main">
-    <ul>
-      <li><a href="/research/"{% if '/research/' in page.url %} aria-current="location"{% endif %}>Research</a></li>
-      <li><a href="/docs/"{% if '/docs/' in page.url %} aria-current="location"{% endif %}>Docs</a></li>
-      <li class="away"><a href="{{ site.org }}">GitHub <span aria-hidden="true">↗</span></a></li>
-      <li><a class="pill" href="/#start">Contact</a></li>
-    </ul>
+    <a href="/research/"{% if '/research/' in page.url %} aria-current="location"{% endif %}>Research</a>
+    <a href="/docs/"{% if '/docs/' in page.url %} aria-current="location"{% endif %}>Field guide</a>
+    <a href="/lab/"{% if page.url == '/lab/' %} aria-current="page"{% endif %}>The lab</a>
   </nav>
+  <a class="contact" href="#contact">Get in touch {{ arrow('down') }}</a>
 </header>
-<main id="main" tabindex="-1">
-{{ content | safe }}
-</main>
-<footer class="footer">
-  <div class="footer-inner">
-    <p>backfabric · Independent research lab<br><a href="{{ site.contact }}">hello@backfabric.dev</a> · <a href="{{ site.org }}">GitHub</a></p>
-    <p class="fine">No cookies or trackers. <a href="{{ site.repo }}/blob/main/LICENSE">MIT license</a>.<br>Fonts under the SIL Open Font License: <a href="/assets/fonts/anton-OFL.txt">Anton</a>, <a href="/assets/fonts/inter-OFL.txt">Inter</a>, <a href="/assets/fonts/jetbrains-mono-OFL.txt">JetBrains Mono</a>.</p>
+{% if page.url == '/' %}</div>{% endif %}
+<main id="main" tabindex="-1">{{ content | safe }}</main>
+<footer class="wrap footer" id="contact">
+  <div class="outreach">
+    <div>
+      <p class="label kicker">Contact</p>
+      <h2>What are we <em>missing?</em></h2>
+      <p>Send us a counterexample or a decision your team struggles with. A made-up case is enough. Leave out names, logs and customer data.</p>
+    </div>
+    <a class="mail" href="{{ site.contact }}">hello@backfabric.dev {{ arrow('up') }}</a>
+  </div>
+  <div class="colophon">
+    {{ wordmark() }}
+    <p>Written with AI agents. Published by people.</p>
+    <a href="{{ site.org }}">GitHub {{ arrow('up') }}</a>
+    <details>
+      <summary>Credits</summary>
+      <p><a href="{{ site.repo }}/blob/main/LICENSE">MIT license</a>. Fonts under the SIL Open Font License: <a href="/assets/fonts/inter-OFL.txt">Inter</a>, <a href="/assets/fonts/newsreader-OFL.txt">Newsreader</a> and <a href="/assets/fonts/jetbrains-mono-OFL.txt">JetBrains Mono</a>. No cookies or tracking.</p>
+    </details>
   </div>
 </footer>
 </body>

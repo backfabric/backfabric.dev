@@ -1,24 +1,17 @@
 ---
-layout: question.njk
+layout: article.njk
 tags: [question]
-number: "01"
-topic: Coordination
-title: "What gets lost between agents?"
-description: "One agent reports a 50% success rate. Another draws a chart showing 75%. Both read the same printer log."
+number: "02"
+topic: Handoffs
+title: "How can two agents get the right answer and still disagree?"
+description: "A report says 50%. A chart says 75%. Both agents used the same printer log. The manager needs one figure for a meeting."
 ---
-<h2>Which number would you publish?</h2>
-<p>Imagine a print shop with four jobs today. Here’s the entire log:</p>
-<ul>
-  <li>Jobs A and B printed on the first try.</li>
-  <li>Job C jammed, then printed on the second try.</li>
-  <li>Job D jammed and was cancelled.</li>
-</ul>
-<p>The agent writing the daily report wants to flag printer trouble. The agent drawing the chart wants to show how much work got done. The chart is meant to illustrate the report. Can you spot the one job that keeps them from fitting together?</p>
+<h2 id="log">Which number would you publish?</h2>
+<p>A print shop has four jobs today. The agent writing the report wants to flag printer trouble. The agent making the chart wants to show how much work got done. Pick the question the manager needs to answer.</p>
 
-<details>
-  <summary>Trace job C through both counts</summary>
-  <p>Only A and B printed on the first try: 2 of 4. By closing time, A, B and C had printed: 3 of 4. Both counts include D in the denominator. The missing decision is whether a successful retry counts toward the headline.</p>
-</details>
+{% include 'print-log.njk' %}
+
+<p>Job C moves the number by 25 percentage points. A maintenance decision calls for the first figure. A dispatch decision calls for the second. If nobody asks which decision the chart is for, a clearer chart won’t fix the handoff.</p>
 
 <h2>A handoff you can copy</h2>
 <p>Suppose the shop manager picks printer reliability. Here’s what the chart agent could receive:</p>
@@ -31,3 +24,5 @@ description: "One agent reports a 50% success rate. Another draws a chart showin
 <h2>Does the record help?</h2>
 <p>Give fresh agent pairs the same log and conversation, including the manager’s choice. Randomly give half the pairs the three-line record as well. Give everyone the same deadline.</p>
 <p>Measure time to delivery and the share of pairs whose report and chart both label the metric correctly and show 2 of 4. We’d expect more correct pairs without a longer median delivery time. A flat or lower success rate, or a slower median, would count against that prediction.</p>
+
+<p>There’s another way the two agents might agree: both could quietly drop the cancelled job. Ask a reviewer to <a href="/docs/review/">rebuild the count from all four rows</a> before showing them either answer.</p>
