@@ -4,27 +4,27 @@ tags: [guide]
 number: "04"
 topic: Shared work
 title: "When does a team need a shared board?"
-description: "Keep a task with the agent doing the work. Share the parts someone else needs to make a decision or take over."
+description: "Use the existing task and pull request until agents working in different queues can no longer tell who owns the next edit."
 ---
-<h2 id="two-queues">Two queues, one promise</h2>
-<p>In our fictional piano service, the owner has allowed three longer repair visits. A scheduling agent has reserved two. A second agent sees a request for another visit. Both have a task marked “in progress.” Can either promise the last slot?</p>
-<p>An agent-to-agent message can answer “What happened to my request?” The owner needs a different answer: “How many of the three exceptions have we used across all requests?”</p>
+<h2 id="two-queues">Two queues, one edit</h2>
+<p>The product lead wants <code>tasks list --json</code> to return only <code>id</code> and <code>title</code>, leaving the default output unchanged. The engineering agent gets a request to remove an extra <code>status</code> field. A second coding agent picks up the same request from the review queue.</p>
+<p>Both agents can prepare a correct patch. If each pushes a different fix, the reviewer may be looking at a revision that’s already obsolete. Does the team need a new board?</p>
 
 <h2 id="record">Start with one shared record</h2>
-<p>Give the trial a name. Put the terms of the owner’s decision beside the count. Keep the booking details with the clerk. A sheet like this can live in the existing appointment book:</p>
-<pre><code>Trial: extended repairs
-Decision: 15 extra minutes, new morning bookings only
-Limit: 3, stop if another visit would be displaced
-Used: 2 confirmed by the booking clerk
-Remaining: 1, subject to the clerk’s check
-Who may reserve it: booking clerk
-Next decision: owner reviews after the third visit</code></pre>
-<p>Both agents may read the count and propose a booking. Only the clerk can change it. Two simultaneous requests still need one person or system to check and reserve the last slot in a single step. A shared display alone cannot prevent a double booking.</p>
+<p>Use the existing task if both queues can point to it. Keep the <a href="/docs/decision/#keep-the-answer">product lead’s decision</a> there and link the one pull request. Here’s a sample handoff:</p>
+<pre><code>Task: tasks list --json
+Schema owner: product lead, brief v1
+Scope: remove status; preserve default output
+Edit owner: assigned engineering agent
+Branch: task-list-json
+Pull request: update the existing one; never merge
+Last review: changes requested at b71c4ef against v1
+Next: author posts new head; reviewer checks it against v1</code></pre>
+<p>Require an agent to claim the edit on the shared task before starting. If both queues can assign work automatically, make the claim succeed only when the edit is unclaimed. The second agent should link its request to the active task, not open another branch.</p>
 
 <h2 id="board">When a board earns its keep</h2>
-<p>Add a board when several people repeatedly have to ask who is waiting on whom. Show each shared commitment once. Link it to the decision, the person responsible and the evidence that will close it. Keep drafts, private messages and individual attempts out of view.</p>
-<p>If the clerk can already answer the questions from the appointment book, another board creates a second count that can drift out of date.</p>
+<p>For this change, the task and pull request are enough. If agents repeatedly miss handoffs across queues, show the edit owner, current head and pending review together on a board. Read those values from the task and pull request rather than maintaining a second assignment list.</p>
 
 <h2 id="resume">Can a substitute take over?</h2>
-<p>Let the owner withdraw the exception while a request is waiting. Ask a replacement clerk to pick it up. They should be able to find the current decision and stop the booking. If an agent can still make the change directly, fix the permission where the booking happens. A note on a board won’t enforce it.</p>
+<p>Suppose the author stops responding after pushing a fix. Before transferring the claim, stop the old agent’s write access to the branch. The replacement should inspect the existing branch, compare its head with the reviewed commit and request review if the fix is already there. A transfer never grants permission to merge.</p>
 <p>For the same problem in an agent system, see <a href="/architecture/#recovery">what survives a lost coordinator</a>.</p>

@@ -4,27 +4,27 @@ tags: [question]
 number: "05"
 topic: Discovery
 title: "Who else needs this tool?"
-description: "Ask an agent to find a new use for a page checker. Should it look for other printers, or for other places where a missing number matters?"
+description: "A snapshot checker catches missing and duplicate chunks. What should an agent learn about another team’s software before recommending the same check?"
 ---
 <h2 id="missing">Start with the mistake</h2>
-<p>A workshop has a tiny tool for checking numbered proofs before binding. Give it an expected range and a list of page numbers. It flags every missing or repeated number. Order doesn’t matter.</p>
-<p>One agent looks for businesses that use the same words: paper, pages, printing. Another writes down the rule the tool enforces: each number must occur exactly once. We suspect the second agent will find uses that the first one misses.</p>
-<h2>Try the same list twice</h2>
-<p>Expect numbers 1 through 6. You get <strong>1, 2, 2, 4, 5, 6</strong>. Which job deserves a closer look?</p>
+<p>Imagine a database team that splits each snapshot into numbered chunks. An upload retry puts the same chunk into the restore manifest twice in place of another chunk. The file count looks right. The restore fails.</p>
+<p>The team builds a tool that compares the manifest with the snapshot plan. Each planned chunk needs exactly one entry. An AI agent can suggest another use for the tool, but a maintainer must decide whether to make it a required check.</p>
+<h2>Which team should get the recommendation?</h2>
+<p>The agent finds two systems that record numbered parts. Both teams have seen a part number appear twice.</p>
 <ul>
-  <li>A print shop checks page numbers in a packet of selected reprints.</li>
-  <li>A greenhouse checks the row labels on a tray of seedlings.</li>
+  <li>A backup service logs each chunk upload to help operators diagnose interrupted snapshots.</li>
+  <li>A package manager assembles a release archive from a list of downloaded parts.</li>
 </ul>
 <details>
-  <summary>Open the packing instructions and check your pick</summary>
-  <p>The reprint order calls for two copies of page 2 and none of page 3. Both warnings would send someone looking for errors in a correct packet.</p>
-  <p>The tray needs one label per row. The checker catches both problems: a spare 2 and a missing 3.</p>
+  <summary>Choose a team, then read what each record means</summary>
+  <p>The backup log records attempts. If an upload times out, the client sends the same chunk again. Blocking a backup on a repeated number would reject a successful recovery.</p>
+  <p>The package manager’s list tells it which parts to concatenate. A repeated entry inserts the same bytes twice. The release index specifies the expected part numbers, so the checker can flag a duplicate or a gap before assembly.</p>
 </details>
 
-<h2>Keep a lead, not a sales pitch</h2>
-<p>Ask the agent for one valid example the tool might reject and one faulty example it might accept. Check both against the job instructions. If either exposes a mismatch, set the lead aside. Otherwise, keep the examples with the tool as a reuse note.</p>
-<p>Give two agents the same job descriptions. Have one rank by shared words and the other by shared rules. Score each agent’s top five picks on unseen valid and faulty lists. If matching words finds as many or more jobs where the checker gets every list right, the hypothesis loses support.</p>
+<h2>What would the checker miss?</h2>
+<p>The package manager could still concatenate the right parts in the wrong order. The checker ignores order. A useful recommendation would tell the maintainer to keep the final archive checksum and explain what the earlier check saves.</p>
+<p>What helps an agent find these opportunities? Give two copies of the same agent the checker and a set of project specifications. Ask one to look for similar software and the other to identify what each record represents before recommending a use.</p>
+<p>Have maintainers prepare valid and faulty records in advance, including legitimate retries. Test each agent’s top five recommendations on those unseen records. Count uses where the checker catches missing or duplicate parts without rejecting a valid operation. If searching for similar software finds as many good fits, we’d drop the extra analysis.</p>
 
-<h2>Is there a reason to build anything?</h2>
-<p>The greenhouse might already get the same check for free from its label printer. Or the person packing the tray might spot a gap faster than anyone can type the numbers. A good search should bring back those objections too.</p>
-<p>Before recommending a product, find out who pays for a missed label, what they do now and whether the tool could fit into that work. A useful answer might be a partner who already reaches those people. It might also be a reason to keep the checker exactly as it is.</p>
+<h2>Would you add the check?</h2>
+<p>Ask the agent to trace a broken part list through the existing package manager. If it already rejects duplicates before assembly, the best recommendation may be to leave the tool with the database team.</p>

@@ -1,17 +1,17 @@
 ---
 layout: base.njk
 title: Research
-description: Six questions about shared decisions, human attention and what one team of agents can teach another. Try the cases and challenge the proposed tests.
+description: Ten open questions about agent networks, from sharing intent across sessions to the cost of coordination and the boundaries of a sandbox.
 ---
 {% from 'forms.njk' import arrow, motif %}
 <header class="wrap cover">
   <div>
     <p class="label kicker">Research</p>
     <h1>Open <em>questions.</em></h1>
-    <p class="intro">Each case starts with a choice. Make yours before you read the alternative. Then see how we’d test the idea and what would change our minds.</p>
-    <p class="annotation">Fictional cases and proposed studies. No experimental findings are claimed.</p>
+    <p class="intro">Which decisions should survive a handoff? What makes a review independent? Each study starts with a situation a software team can reproduce and a result that would change our minds.</p>
+    <p class="annotation">Illustrative cases and proposed tests, not experimental results.</p>
   </div>
-  <div class="specimen">{{ motif('delegation') }}</div>
+  <div class="specimen">{{ motif('networks') }}</div>
 </header>
 <nav class="wrap jump" aria-label="Research threads">
   {% for thread in threads %}<a href="#{{ thread.slug }}">{{ thread.name }} {{ arrow('down') }}</a>{% endfor %}

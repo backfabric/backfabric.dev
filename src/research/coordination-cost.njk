@@ -1,0 +1,19 @@
+---
+layout: article.njk
+tags: [question]
+number: "09"
+topic: Model choice
+title: "Which decisions need the strongest model?"
+description: "A coordinator spends most of its time relaying messages. When is its judgment worth paying for on every turn?"
+---
+<h2 id="conflict">The message a relay would miss</h2>
+<p>A team divides a change between code, tests and documentation. The author reports that the new output works. A test worker reports that the previous output has changed. The documentation worker says the new format is now the default.</p>
+<p>All three workers can be right about what they observed. Someone still has to notice that the maintainer asked for an <em>option</em>, not a new default. Would an inexpensive coordinator know when to ask for help?</p>
+<details>
+  <summary>Could a rule catch that conflict?</summary>
+  <p>A compatibility check can catch a changed default if someone wrote the check. The interesting case is the missing check: all the tests pass, but the example in the manual contradicts the brief. A rule that escalates only on failure never asks for a second opinion.</p>
+</details>
+<h2 id="comparison">Keep the workers fixed</h2>
+<p>Run comparable tasks three ways: use the strongest available model to coordinate every turn, use a smaller model throughout, or let the smaller model consult the stronger one. Keep the workers, tools and original briefs the same. Include routine changes and cases with conflicting reports. Decide what counts as an acceptable result before starting.</p>
+<p>Record the total cost per accepted change, including retries and consultations. Separately track elapsed time, human corrections and conflicts that slip through. Count abandoned tasks too: dropping the hard cases can make any policy look cheap.</p>
+<p>If consultation misses conflicts that continuous supervision catches, look at the decision to escalate. If the smaller model handles even the conflicts, what job remains for the more expensive coordinator?</p>

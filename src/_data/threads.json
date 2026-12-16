@@ -2,22 +2,36 @@
   {
     "slug": "coordination",
     "name": "Coordination",
-    "title": "Everyone has an agent. Who has the whole picture?",
-    "intro": "One person approves a paragraph. Another turns it into a rule. We want to know which decisions need a shared record and which assumptions slipped in along the way.",
+    "title": "Sharing intent across conversations",
+    "intro": "A colleague forwards the last reply from a long session. Which decisions survive that handoff, and which came from the model?",
     "cases": ["01", "02"]
   },
   {
     "slug": "delegation",
     "name": "Delegation",
-    "title": "When should an agent interrupt you?",
-    "intro": "A team needs room to think. An agent needs room to act. What should wait for the next review, and what would the team lose by waiting?",
+    "title": "Deciding when to act",
+    "intro": "Interrupting someone can break their concentration. Waiting can lose an option. We study when an agent should act, wait or ask.",
     "cases": ["03", "04"]
   },
   {
     "slug": "discovery",
     "name": "Discovery",
-    "title": "Can agents find work nobody asked for?",
+    "title": "Finding uses for work already done",
     "intro": "A tool built for one job may solve a problem in a different field. Can an agent spot that connection, challenge it and teach another team how to use it?",
     "cases": ["05", "06"]
+  },
+  {
+    "slug": "networks",
+    "name": "Networks",
+    "title": "Organizing a team of agents",
+    "intro": "Giving every worker a specialist to consult changes where work queues up. Giving the specialist an identity changes who can vouch for a decision.",
+    "cases": ["07", "08"]
+  },
+  {
+    "slug": "runtime",
+    "name": "Runtime",
+    "title": "Choosing where work runs",
+    "intro": "Should one model supervise the whole job? Which tools can run alongside it, and which belong inside a sandbox?",
+    "cases": ["09", "10"]
   }
 ]

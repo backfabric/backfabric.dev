@@ -7,24 +7,26 @@ title: "Ask for one decision and keep the answer"
 description: "Give the person responsible one concrete choice. Leave enough of the answer for the next person to act without reopening the discussion."
 ---
 <h2 id="name-the-choice">Name the choice</h2>
-<p>Ask what someone will do differently tomorrow depending on the answer. If nobody can name an action, stop. File the observation with the evidence. Don’t ask an owner to approve a finding.</p>
-<p>For a fictional mobile piano tuning service, the booking clerk needs to know how much time to reserve when the first client requests a minor repair. Send the owner one question. Keep the review notes available separately.</p>
-<pre><code>Decision for:
-Proposed action and limits:
-Alternative:
-Evidence and its limits:
-Answer, date and owner:
-Who acts:
-When to stop or reconsider:
-Where to find the evidence:</code></pre>
+<p>The product lead asked for <code>tasks list --json</code> with exactly <code>id</code> and <code>title</code>. The engineering agent added <code>status</code> because the default table shows it. That was an assumption. Now the lead has asked privately whether scripts could filter by status.</p>
+<p>A question from the schema owner deserves an answer. It doesn’t yet change what the reviewer should accept. Bring the choice back to the shared task without copying the private conversation.</p>
+<pre><code>Decision owner:
+Current contract and brief version:
+Proposed change and why:
+What happens if we keep the contract:
+Owner’s answer and effective version:
+Who updates the existing pull request:
+Which review must be repeated:
+Limits that still apply:</code></pre>
 
 <h2 id="ask-the-owner">Ask the owner</h2>
 <blockquote>
-<p>May the clerk reserve 15 extra minutes for the next three new morning bookings that start with a tuning and minor repair? The alternative is to keep the current slots.</p>
-<p>On six recent rounds, all three first visits with repairs ran 10–15 minutes over. The other three finished on time. Travel stayed within its allowance. We don’t know whether a longer slot will cost us a booking.</p>
+<p>Should this pull request expose <code>status</code> as a third string field on every task? Scripts could then filter the list, but we’d need to define which values they can expect. Otherwise we’ll remove the extra field and keep the agreed two-field schema.</p>
 </blockquote>
 
-<h2 id="keep-the-answer">Keep the answer with the booking book</h2>
-<p>Here’s one possible entry for the inside cover:</p>
-<p><strong>6 May, owner:</strong> Yes, for three qualifying mornings only. Clerk to mark each one here. Leave existing bookings alone. Stop if the extra time would displace a visit. After the third round, return to standard slots and bring me the second start times. Baseline: April ledger, rounds 1–6.</p>
-<p>Hand the book to a relief clerk after two marks. If they can’t tell whether the fourth morning gets extra time, the record has failed its first handover.</p>
+<h2 id="keep-the-answer">Keep the answer with the task</h2>
+<p>Here’s a possible reply from the product lead:</p>
+<blockquote>
+<p>Keep brief v1 for this pull request. Return only <code>id</code> and <code>title</code> as strings in an array of task objects, or <code>[]</code> for no tasks. Keep the default order and leave output without the flag unchanged. Defer <code>status</code> until we agree on its values.</p>
+<p>The assigned engineering agent should remove <code>status</code> and update the tests on the existing branch. Ask the reviewer to check the new head against v1. One pull request for review only. Do not merge.</p>
+</blockquote>
+<p>If the lead instead accepts the new field, publish the revised schema and examples as v2 before asking for review. Keep the <a href="/docs/review/#compare-the-answers">earlier verdict</a> attached to v1 and the commit it covered.</p>

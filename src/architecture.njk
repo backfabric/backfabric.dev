@@ -2,17 +2,18 @@
 layout: base.njk
 tags: [architecture]
 title: Architecture
-description: "Backfabric separates the agent responsible for a task from the team that carries it out. The team can change halfway through a job without losing the work or changing who owes the result."
+description: "An agent owns a task. Its workers, models and machines can change. What has to stay in place for the next worker to pick up the same job?"
 ---
 {% from 'forms.njk' import arrow, motif %}
+{% from 'agent-graphs.njk' import network, task, planes %}
 <article class="wrap article">
   <header class="article-head">
     <div>
-      <p class="label trail"><a href="/lab/">The lab</a> / Backfabric</p>
+      <p class="label trail"><a href="/lab/">Backfabric</a> / System design</p>
       <h1>{{ title }}</h1>
       <p class="intro">{{ description }}</p>
     </div>
-    {{ motif('delegation') }}
+    {{ motif('architecture') }}
   </header>
   <div class="reader">
     <nav aria-label="On this page">
@@ -30,33 +31,36 @@ description: "Backfabric separates the agent responsible for a task from the tea
     <div>
       <div class="prose">
         <h2 id="two-graphs">Two graphs for one job</h2>
-        <p>A buyer asks a print desk to order 500 posters. The desk sends order 42 to the printer. Before a receipt arrives, the process coordinating the job stops. The buyer still has one question for the desk: “Have I bought the posters?”</p>
-        <p>The <strong>organization graph</strong> tells the buyer whom to ask. Its edges describe standing relationships between people and agents. The <strong>execution graph</strong> tells the desk which parts of this particular job depend on each other. Its branches can change as the work unfolds.</p>
-        {% include 'architecture-plate.njk' %}
-        <p>Suppose the artwork uses an unfamiliar ink. The desk adds a specialist to check it. That creates a new branch of work, not a new member of the organization. The buyer still addresses the same desk, using the same order number.</p>
+        <p>A maintainer asks for a change to a command-line tool: “Add a JSON output option. Keep the existing output unchanged. Open one pull request for review, but don’t merge it.” Halfway through, the process coordinating three workers stops. Which parts of the team disappear with it?</p>
+        <p>The <strong>organization graph</strong> defines who can contact whom and who answers for a result. Product hands the task to Engineering. Both are agents with stable addresses. Neither address names a model or a running process.</p>
+        {{ network() }}
+        <p>The <strong>execution graph</strong> belongs to this task. Engineering assigns three roles: implement the flag, test the behavior and write the usage examples. The coordinator can add a compatibility review without provisioning another permanent member of the network.</p>
+        {{ task() }}
+        <p>The replacement needs to know which version the tests cover, where to send the result and what the maintainer authorized. It does not need a copy of every private conversation that led to the request.</p>
 
         <h2 id="planes">Four planes of responsibility</h2>
         <p>Each plane answers a different question. The boundaries describe responsibilities rather than a required number of services or machines.</p>
-        <p><strong>Organization · Who answers for the work?</strong> The network authenticates peers and applies policy to their relationships. Peers exchange requests, status updates and results through Agent2Agent (A2A). The desk keeps its long-lived signing key outside the processes that run a job.</p>
-        <p><strong>Control · What happens next?</strong> The receiving agent keeps the task record, its branches and the events each branch awaits. A scheduler checks dependencies, permissions and remaining budget before starting a run. An incoming receipt can wake the right branch without keeping a model running while it waits.</p>
+        {{ planes() }}
+        <p><strong>Organization · Who answers for the work?</strong> The network authenticates peers and applies policy to their relationships. Peers exchange requests, status updates and results through Agent2Agent (A2A). Each agent keeps its long-lived signing key outside the processes that run a job.</p>
+        <p><strong>Control · What happens next?</strong> The receiving agent keeps the task record, its branches and the events each branch awaits. A scheduler checks dependencies, permissions and remaining budget before starting a run. A test result can wake the right branch without keeping a model running while it waits.</p>
         <p><strong>Execution · How do we solve it?</strong> A harness calls a model, supplies the context for its role and routes tool requests. The model can propose a different plan, ask for help or return an artifact. The scheduler decides which proposed runs fit the limits of the task.</p>
         <p><strong>Resources · What can this run touch?</strong> Workspaces hold files. Sandboxes isolate code. Gateways mediate access to models, tools and external services. A harness can send commands to a remote sandbox or run inside one. In either arrangement, the service performing a privileged action checks the caller’s authority.</p>
 
         <h2 id="delegation">A role is not a credential</h2>
-        <p>The artwork checker needs the proof and the printer’s specifications. It has no reason to see the buyer’s account, read the negotiation or place an order. Calling it a supervisor in a prompt changes none of those permissions.</p>
+        <p>The test worker needs a snapshot of the code and an isolated environment. It has no reason to see the maintainer’s credentials or merge a pull request. Calling it a supervisor in a prompt changes none of those permissions.</p>
         <p>Each assignment names the result, the inputs it can use, the actions it can take and the limit on cost. A worker can pass on only authority it holds and is allowed to delegate. The control plane accounts for child runs against the parent’s budget, even when they run in parallel.</p>
-        <p>The desk can have fifteen roles on the job and only three runs active at once. A reviewer can return to a branch by its task and role without a permanent network address. A separate identity matters when another party accepts responsibility for work in its own right.</p>
+        <p>Engineering can assign fifteen roles and run three at a time. A reviewer can return to a branch by its task and role without a permanent network address. A separate identity matters when another party accepts responsibility for work in its own right.</p>
 
         <h2 id="recovery">What survives a lost coordinator?</h2>
-        <p>The next coordinator may use a different model and a different harness. It needs a record of the decision, the evidence behind it and the uncertainty that remains. Here is the handoff for the missing receipt:</p>
+        <p>The replacement can use a different model and a different harness. It starts with an explicit record of the task, including limits on what it may do. For example:</p>
         <blockquote>
-          <p><strong>Order 42 · Print desk</strong><br>One batch of 500 posters. The buyer approved proof 3 at the quoted price. Both checks passed for that version.</p>
-          <p><strong>Last action</strong><br>Submission attempted. The printer’s response is missing. Acceptance is unknown.</p>
-          <p><strong>Next action</strong><br>Look up the receipt for order 42. Do not place a second order. If the printer cannot confirm the outcome by noon, ask the buyer how to proceed.</p>
+          <p><strong>Task 42 · Engineering</strong><br>Add <code>tasks list --json</code> as defined in <a href="/docs/brief/#worked-brief">brief v1</a>. Preserve the default output. One pull request, no merge.</p>
+          <p><strong>Checkpoint</strong><br>Code and examples saved at revision <code>c71a2e8</code>. Test job <code>t-9</code> is checking that revision. No pull request yet.</p>
+          <p><strong>Next action</strong><br>Collect the result of <code>t-9</code>. If it passes, request an independent review of that exact revision. If the branch changes, check the new revision before opening the pull request.</p>
         </blockquote>
-        <p>The desk records the intended operation before sending it. If the printer accepts the order but the reply disappears, replaying the local history cannot reveal what happened at the printer. A fresh run can repeat a lookup. Repeating a purchase safely requires a stronger guarantee from the printer, such as recognizing the same order key and returning the original receipt.</p>
-        <p>Recovery also checks what changed. If the buyer withdraws approval, an old session cannot restore it. If proof 4 replaces proof 3, the desk can keep the old review as evidence, but cannot use it to approve the new artwork.</p>
-        <p><strong>The handoff test:</strong> remove the coordinator and its conversation. Can a replacement identify the unfinished branch, keep the completed checks, respect the current permissions and answer the original buyer without ordering twice?</p>
+        <p>A handoff transfers the right to coordinate the task to one run at a time. If the old process returns after the replacement takes over, its previous authority is stale. The service handling a write checks that authority before accepting it.</p>
+        <p>There is a harder failure. The agent sends the request to open the pull request and loses the response. The task record can say “attempted.” Only the repository can tell us whether the request took effect. <a href="/research/missing-receipt/">A new run must resolve that uncertainty before it retries.</a></p>
+        <p><strong>The handoff test:</strong> remove the coordinator and its conversation. Can a replacement keep the saved work, find the outstanding test, respect the maintainer’s limits and return exactly one review link?</p>
 
         {% include 'architecture-vocabulary.njk' %}
 
@@ -66,13 +70,16 @@ description: "Backfabric separates the agent responsible for a task from the tea
 
         <h2 id="open-questions">Open questions</h2>
         <ul>
-          <li><strong>Transfer.</strong> If another desk takes over an order, what acknowledgment ends the first desk’s responsibility? What if that acknowledgment goes missing?</li>
-          <li><strong>Evidence.</strong> How little of the original conversation can a reviewer see and still spot a condition that the handoff omits?</li>
+          <li><a href="/research/identity/">Identity.</a> When should a recurring reviewer become an independent peer rather than a temporary role? Who can revoke its authority when the task ends?</li>
+          <li><a href="/research/handoffs/">Evidence.</a> How little of the original conversation can a reviewer see and still spot a condition that the handoff omits?</li>
+          <li><a href="/research/routing/">Coordination.</a> Can giving every worker access to a specialist make the whole team slower?</li>
           <li><strong>Independence.</strong> When two reviewers share a workspace or a model, which errors are they likely to miss together? When is a separate environment worth the cost?</li>
+          <li><a href="/research/coordination-cost/">Cost.</a> Does a stronger model earn its place as a permanent coordinator, or is it more useful on the few decisions where the workers disagree?</li>
+          <li><a href="/research/isolation/">Isolation.</a> Which operations must cross a sandbox boundary when a harness starts another harness? Can a child run reach a tool that the parent cannot?</li>
         </ul>
       </div>
       <footer class="endnote">
-        <a href="/research/missing-receipt/"><span class="label">Try the print desk case</span>Should the agent try again? {{ arrow() }}</a>
+        <a href="/docs/brief/"><span class="label">Field guide</span>Write the brief for this change {{ arrow() }}</a>
       </footer>
     </div>
   </div>

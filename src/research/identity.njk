@@ -1,0 +1,20 @@
+---
+layout: article.njk
+tags: [question]
+number: "08"
+topic: Identity
+title: "When does a temporary reviewer need its own identity?"
+description: "One agent writes a patch. It starts a second agent to review it. Does a different model count as an independent reviewer?"
+---
+<h2 id="signature">Two models, one signature</h2>
+<p>A developer delegates a review to another model. The reviewer gets a clean session and the exact diff. Both processes can post comments through the same account. The maintainer sees a positive review, but cannot tell whether it came from the reviewer or the author.</p>
+<p>For a second opinion, that may be fine. For a rule that requires someone other than the author to approve a merge, it is not enough.</p>
+<details>
+  <summary>Would giving the reviewer its own account solve it?</summary>
+  <p>Suppose the author can choose the review prompt, discard a rejection and keep asking until a reviewer approves. Every signature could be valid. The author still controls which verdict reaches the maintainer.</p>
+  <p>Now let the maintainer’s policy select the reviewer. Give it a short-lived credential limited to one revision and send its verdict directly to the task record. The reviewer can disappear after the job. Its verdict cannot quietly disappear with it.</p>
+</details>
+<h2 id="identity-test">Separate identity from independence</h2>
+<p>Compare three arrangements: a child session under the author, an independently assigned reviewer with a task-scoped credential, and a permanent review agent. Use the same model and the same set of changes in each. Include a rejected patch resubmitted without edits and a revision pushed after approval.</p>
+<p>Can a maintainer reconstruct who reviewed what, see earlier rejections and refuse an outdated approval? Compare missed defects and the work needed to set up and revoke access. If the temporary reviewer meets the same requirements, a permanent network address needs another justification.</p>
+<p>See <a href="/architecture/#delegation">how roles and permissions differ</a> in the architecture.</p>

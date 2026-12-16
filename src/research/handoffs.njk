@@ -3,26 +3,25 @@ layout: article.njk
 tags: [question]
 number: "02"
 topic: Handoffs
-title: "How can two agents get the right answer and still disagree?"
-description: "A report says 50%. A chart says 75%. Both agents used the same printer log. The manager needs one figure for a meeting."
+title: "What gets lost when you forward an agent’s answer?"
+description: "Two developers agree to support JSON. Their agents build two working tools that can’t read each other’s data. The missing decision is still in a private chat."
 ---
-<h2 id="log">Which number would you publish?</h2>
-<p>A print shop has four jobs today. The agent writing the report wants to flag printer trouble. The agent making the chart wants to show how much work got done. Pick the question the manager needs to answer.</p>
+<h2 id="log">The last message</h2>
+<p>A developer spends an hour exploring output formats with an agent. They forward the final answer to another developer: “Let’s add <code>--json</code> and pipe the tasks into the importer.” Everyone agrees. The two developers each put an agent to work.</p>
+<p>The first agent adds the flag. The second writes an importer. Here are their examples for the same two tasks.</p>
+<pre><code>Producer
+[{"id":"t7","title":"Export"},{"id":"t8","title":"Import"}]
 
-{% include 'print-log.njk' %}
-
-<p>Job C moves the number by 25 percentage points. A maintenance decision calls for the first figure. A dispatch decision calls for the second. If nobody asks which decision the chart is for, a clearer chart won’t fix the handoff.</p>
-
-<h2>A handoff you can copy</h2>
-<p>Suppose the shop manager picks printer reliability. Here’s what the chart agent could receive:</p>
-<ul>
-  <li><strong>Human decision:</strong> Show first-try successes divided by all jobs submitted today. Count each job once, including cancellations.</li>
-  <li><strong>Agent assumption:</strong> Each letter identifies one job across retries.</li>
-  <li><strong>Still unknown:</strong> Does the printer keep the same job ID after a restart?</li>
-</ul>
-
-<h2>Does the record help?</h2>
-<p>Give fresh agent pairs the same log and conversation, including the manager’s choice. Randomly give half the pairs the three-line record as well. Give everyone the same deadline.</p>
-<p>Measure time to delivery and the share of pairs whose report and chart both label the metric correctly and show 2 of 4. We’d expect more correct pairs without a longer median delivery time. A flat or lower success rate, or a slower median, would count against that prediction.</p>
-
-<p>There’s another way the two agents might agree: both could quietly drop the cancelled job. Ask a reviewer to <a href="/docs/review/">rebuild the count from all four rows</a> before showing them either answer.</p>
+Consumer
+{"id":"t7","title":"Export"}
+{"id":"t8","title":"Import"}</code></pre>
+<p>The producer emits one array. The consumer expects one object per line. Both agents test against examples they wrote themselves. Both tests pass.</p>
+<details>
+  <summary>Which agent misunderstood the request?</summary>
+  <p>The conversation included a reason to choose an array: the existing client reads a single JSON document. It also included a suggestion to stream records for a future client. Only the person forwarding the answer knows which constraint still applies.</p>
+  <p>A second summary might omit the same distinction. One shared example of the expected bytes, including the empty case, would expose it immediately.</p>
+</details>
+<h2>How much context has to travel?</h2>
+<p>The recipient needs to know which parts of an answer reflect a human decision, which are suggestions and what still needs agreement. Sending the whole conversation would expose unrelated work and shift the cost of reconstructing the decision to the next person.</p>
+<p>We’d give teams the same design discussion. One group forwards the final answer, a second passes on the full thread, and a third sends a <a href="/docs/brief/">short decision record with a shared example</a>. Different agents implement each side without seeing the other side’s code.</p>
+<p>Connect the programs. Try an empty list, two tasks and a title containing a newline. Count working pairs, clarification requests and total time, including the time needed to prepare the handoff. If forwarding the last answer works just as often and costs less, the record hasn’t earned its keep.</p>

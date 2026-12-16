@@ -1,7 +1,7 @@
 # backfabric.dev
 
 The website of [Backfabric](https://backfabric.dev), an independent research
-lab studying how people and AI agents work together. Built with Eleventy and published to GitHub Pages
+lab building infrastructure for AI agent networks. Built with Eleventy and published to GitHub Pages
 by [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
 ```sh
@@ -12,28 +12,26 @@ npm run build    # into _site/
 
 - `src/index.njk` and `src/lab.njk`: the cover and the lab's research agenda.
 - `src/architecture.njk`: [Architecture](https://backfabric.dev/architecture/).
-  The order diagram and vocabulary live in `src/_includes/architecture-*.njk`.
+  The three diagrams live in `src/_includes/agent-graphs.njk` and the glossary in `src/_includes/architecture-vocabulary.njk`.
   Keep the section anchors stable for direct links. `/docs/architecture/`
   is the separate field guide chapter on shared work.
-- `src/research/`: the research index and six fictional cases. Group cases by
-  number in `src/_data/threads.json`.
+- `src/research/`: open questions, illustrative software cases and proposed tests.
+  Group cases by number in `src/_data/threads.json`.
 - `src/docs/`: a field guide with templates. The cases and chapters share
   `src/_includes/article.njk`. Use the `question` or `guide` tag respectively,
   a two-digit `number` for reading order and a short `topic` for navigation.
 
 ## Artwork
 
-The cover and the [handoff case](src/research/handoffs.njk) share a single
-[print log](src/_includes/print-log.njk). Choosing a measure changes which
-jobs count, not the four jobs themselves. The native controls work without
-JavaScript.
+The cover in `src/_includes/network.njk` follows one task across three
+workers and a change of coordinator. Native radio buttons switch between
+stages without JavaScript. Keep the pin positions in `site.css` aligned
+with the junctions in the artwork.
 
-The wood type and diagrams are drawn in Clojure. To reproduce the SVG,
-run `bb art/prints.clj > src/assets/prints.svg` with Babashka. The result
-is checked in, so site builds only need Node.js. The wordmark and favicon
-use outlines from Inter. `print-study.png` and `lab.png` are 1200 × 630
-link previews made from the cover and the research agenda.
-
-The site makes no third-party requests and sets no cookies.
+To reproduce the thread bundles and section motifs, run
+`bb art/threads.clj > src/assets/threads.svg` with Babashka. The generated
+SVG is checked in, so site builds only need Node.js. The wordmark and
+favicon use outlines from Inter. `network.png` and `research.png` are
+1200 × 630 link previews.
 
 Licensed under the [MIT license](LICENSE).

@@ -3,18 +3,18 @@ layout: article.njk
 tags: [question]
 number: "03"
 topic: Attention
-title: "Can this wait until the walk is over?"
-description: "An agent can save decisions for the end of a brainstorming session. Which ones get more expensive while people think?"
+title: "Can this wait until the debugging session ends?"
+description: "A trace is about to disappear. When should an agent interrupt a developer who is trying to reproduce a failure?"
 ---
-<h2 id="under-the-viaduct">Under the viaduct</h2>
-<p>Picture two sound artists walking a proposed route for a public audio tour. They’re trying to find a way to tell the history of a buried river without a narrator. Under a railway arch, a bicycle bell rings twice. One artist starts tapping out the echo.</p>
-<p>An AI agent following their notes has a question. The city offers a recording permit for the arches on Tuesday. Should it reserve the slot? The artists asked for forty minutes to think out loud and a short list of decisions when they get back.</p>
+<h2 id="last-trace">The last trace of a failure</h2>
+<p>You’re debugging a job queue on your laptop. Two workers sometimes claim the same job. You’ve almost found the order of operations that makes it happen, and you’ve asked your AI agent to hold questions for ten minutes.</p>
+<p>The agent spots a trace of the last failure in the debugger’s rolling buffer. New entries will overwrite it in two minutes. The agent can inspect the debugger’s status, but only you can pause the workers to export the trace. Pausing would spoil your current attempt.</p>
 <details>
-  <summary>Would you break in for the permit or save it for later?</summary>
-  <p>The offer expires in six minutes. Accepting costs half the recording budget. Silence rules out the only day the railway can pause maintenance.</p>
-  <p>Now suppose the offer lasts a week, but the artists are about to leave the arches. A ten-second recording here would tell them whether a microphone can pick up the second ring. Would you interrupt for that instead?</p>
+  <summary>Would you interrupt for the trace?</summary>
+  <p>The debugger has already saved a copy with the same checksum. You can inspect it later. Does the two-minute deadline still matter?</p>
+  <p>Now suppose the debugger saved only a summary. It shows that both workers claimed the job, but only the live trace records when each read the queue. Would you give up the current attempt to see those reads?</p>
 </details>
 <h2 id="cost-of-waiting">What disappears if we wait?</h2>
-<p>A deadline can close an option. So can walking around a corner. An agent that waits for a clock to tell it when to speak could miss the cheaper chance to learn.</p>
-<p>Try matched walks with different teams. Randomly assign agents to ask as questions arise, return only outstanding decisions at the end, or interrupt only when waiting would lose an option. Give every team the same total time, including review.</p>
-<p>Have listeners who don’t know the conditions judge the finished pieces. Count return trips and missed opportunities too. If quieter walks feel better but produce no stronger work and require more trips, we’d favor earlier questions.</p>
+<p>We’d like to know whether an agent should interrupt only when waiting would destroy evidence that has no equivalent copy. The risk is that the question itself costs a developer the chance to observe something better.</p>
+<p>Randomly assign developers to agents that ask immediately, batch questions every ten minutes or interrupt only for evidence about to disappear without a copy. Give each group the same mix of seeded concurrency bugs, with and without archived traces.</p>
+<p>Allow thirty minutes per bug, including time to restart a run. Count diagnoses that identify the faulty operation and demonstrate a failing schedule on replay. If batching yields as many correct diagnoses with fewer interruptions, we’d favor batching.</p>

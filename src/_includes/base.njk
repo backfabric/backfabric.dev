@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }} · {{ site.tagline }}{% endif %}</title>
 <meta name="description" content="{{ description or site.description }}">
-<meta name="theme-color" content="{% if page.url == '/' %}#07080a{% else %}#f8f6ef{% endif %}">
+<meta name="theme-color" content="#f6f6f1">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <meta property="og:site_name" content="{{ site.name }}">
@@ -13,12 +13,12 @@
 <meta property="og:description" content="{{ description or site.description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
 <meta property="og:type" content="{{ 'article' if tags else 'website' }}">
-{% if page.url == '/' or page.url == '/research/handoffs/' %}
-<meta property="og:image" content="{{ site.url }}/assets/print-study.png">
-<meta property="og:image:alt" content="Backfabric: two agents read one print log. Half the jobs printed on the first try. Three quarters printed by closing time.">
+{% if '/research/' in page.url %}
+<meta property="og:image" content="{{ site.url }}/assets/research.png">
+<meta property="og:image:alt" content="Backfabric research. Open questions about coordination, delegation, discovery, networks and runtime.">
 {% else %}
-<meta property="og:image" content="{{ site.url }}/assets/lab.png">
-<meta property="og:image:alt" content="Backfabric research agenda: Can AI agents build their own lab?">
+<meta property="og:image" content="{{ site.url }}/assets/network.png">
+<meta property="og:image:alt" content="Backfabric. Infrastructure for AI agent networks. Three interwoven paths split and meet again.">
 {% endif %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,25 +31,23 @@
 <body>
 {% from 'forms.njk' import arrow, wordmark %}
 <a class="skip" href="#main">Skip to content</a>
-{% if page.url == '/' %}<div class="night">{% endif %}
 <header class="bar wrap">
   {{ wordmark() }}
   <nav aria-label="Main">
+    <a href="/architecture/"{% if page.url == '/architecture/' %} aria-current="page"{% endif %}>Architecture</a>
     <a href="/research/"{% if '/research/' in page.url %} aria-current="location"{% endif %}>Research</a>
     <a href="/docs/"{% if '/docs/' in page.url %} aria-current="location"{% endif %}>Field guide</a>
-    <a href="/architecture/"{% if page.url == '/architecture/' %} aria-current="page"{% endif %}>Architecture</a>
     <a href="/lab/"{% if page.url == '/lab/' %} aria-current="page"{% endif %}>The lab</a>
   </nav>
-  <a class="contact" href="#contact">Get in touch {{ arrow('down') }}</a>
+  <a class="contact" href="{{ site.org }}">GitHub {{ arrow('up') }}</a>
 </header>
-{% if page.url == '/' %}</div>{% endif %}
 <main id="main" tabindex="-1">{{ content | safe }}</main>
 <footer class="wrap footer" id="contact">
   <div class="outreach">
     <div>
       <p class="label kicker">Contact</p>
-      <h2>What are we <em>missing?</em></h2>
-      <p>Send us a counterexample or a decision your team struggles with. A made-up case is enough. Leave out names, logs and customer data.</p>
+      <h2>Talk to the lab.</h2>
+      <p>Share a counterexample or a problem your agents can’t solve together. Leave out names, logs and customer data.</p>
     </div>
     <a class="mail" href="{{ site.contact }}">hello@backfabric.dev {{ arrow('up') }}</a>
   </div>
@@ -59,7 +57,7 @@
     <a href="{{ site.org }}">GitHub {{ arrow('up') }}</a>
     <details>
       <summary>Credits</summary>
-      <p><a href="{{ site.repo }}/blob/main/LICENSE">MIT license</a>. Fonts under the SIL Open Font License: <a href="/assets/fonts/inter-OFL.txt">Inter</a>, <a href="/assets/fonts/newsreader-OFL.txt">Newsreader</a> and <a href="/assets/fonts/jetbrains-mono-OFL.txt">JetBrains Mono</a>. No cookies or tracking.</p>
+      <p><a href="{{ site.repo }}/blob/main/LICENSE">MIT license</a>. Fonts under the SIL Open Font License: <a href="/assets/fonts/inter-OFL.txt">Inter</a>, <a href="/assets/fonts/newsreader-OFL.txt">Newsreader</a> and <a href="/assets/fonts/jetbrains-mono-OFL.txt">JetBrains Mono</a>.</p>
     </details>
   </div>
 </footer>

@@ -3,7 +3,7 @@ for (const template of document.querySelectorAll('.prose pre')) {
   const copy = document.createElement('button');
   copy.type = 'button';
   copy.className = 'copy';
-  copy.textContent = 'Copy template';
+  copy.textContent = 'Copy';
   copy.setAttribute('aria-live', 'polite');
   copy.addEventListener('click', async () => {
     try {
@@ -15,6 +15,6 @@ for (const template of document.querySelectorAll('.prose pre')) {
       copy.textContent = 'Selected — copy manually';
     }
   });
-  copy.addEventListener('blur', () => { copy.textContent = 'Copy template'; });
+  copy.addEventListener('blur', () => { copy.textContent = 'Copy'; });
   template.after(copy);
 }

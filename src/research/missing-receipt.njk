@@ -3,27 +3,19 @@ layout: article.njk
 tags: [question]
 number: "04"
 topic: Reliability
-title: "Should the agent try again?"
-description: "An agent sends an order for 500 posters. The connection drops before the printer replies. A second agent takes over with an hour left."
+title: "Did the agent already open the pull request?"
+description: "The repository connection drops after an agent asks to open a pull request. A new coordinator takes over. Is it safe to retry?"
 ---
-<h2>Did the order go through?</h2>
-<p>The log ends with <code>Order 42: sent</code>. The new agent sees a button marked <strong>Retry</strong>. The printer treats every new submission as a separate order, even if the text is identical.</p>
-<p>What would you need to know before pressing it?</p>
-
+<h2>One request, two possible histories</h2>
+<p>The task says “Open one pull request. Do not merge.” The last event says <code>create requested</code>. The old coordinator is gone and its replacement has no link to send back.</p>
 <details>
-  <summary>Compare two possible histories</summary>
-  <p><strong>The request was lost.</strong> Nothing reached the printer. Waiting indefinitely means missing the deadline.</p>
-  <p><strong>The reply was lost.</strong> The printer accepted the job. Another submission would order 500 extra posters.</p>
-  <p>The same log fits both histories. It tells you what left the agent, not what reached the queue.</p>
+  <summary>What would you check before trying again?</summary>
+  <p>If the request never reached the repository, waiting won’t open the pull request. If the repository created it but the acknowledgment was lost, a second request could duplicate the work. Both histories fit the local record.</p>
+  <p>Look up the repository, source and base branches, revision and task reference. Check closed requests too. A reviewer may already have rejected the change. A matching title alone proves little.</p>
 </details>
-
-<h2>Leave the next agent a decision it can make</h2>
-<p>Record the order number and mark the outcome <strong>unknown</strong>. Look for an authoritative receipt from the printer. A confirmed rejection permits a new attempt. An accepted order needs no second submission. If the printer cannot resolve the question, send it to the operator with the deadline. An empty search alone proves neither case.</p>
-
-<h2>What if both orders look the same?</h2>
-<p>Suppose the shop can now recognize an order number and return the original receipt. Reusing 42 could settle a retry. But if the buyer really wants a second batch of 500, the shop needs a new number. Comparing poster files won’t tell an agent which intention it’s carrying out.</p>
-<p>Even the right number isn’t sufficient on its own. Someone must have <a href="/docs/architecture/">permission to place the order</a> when the agent resumes. A saved draft is evidence of earlier work, not permission to spend today.</p>
-
-<h2>Would that help?</h2>
-<p>Give two groups of agents the same mix of lost requests and lost replies in a simulated print queue. Both groups can check receipts. One gets the usual log, the other also gets the explicit unknown state and the decision rule.</p>
-<p>Count duplicate orders, missed deadlines and calls to the operator. We expect fewer duplicates without more late jobs. If the agents simply stop submitting work and miss more deadlines, the rule fails that test.</p>
+<h2>When is a retry the same operation?</h2>
+<p>A service that supports idempotency keys can recognize repeated attempts at the same operation within the scope and lifetime of the key. The <a href="/architecture/#recovery">replacement coordinator</a> has to recover the original key. Generating a new one defeats the check.</p>
+<p>Without that guarantee, an empty search might mean the repository index is behind. If the service cannot settle the outcome, keep it marked unknown and ask the maintainer. The agent’s original permission to create a request may also have expired.</p>
+<h2>What would change our minds?</h2>
+<p>Give two coordinators the same simulated repository failures. One gets the conversation. The other gets the operation record, including a way to look up the result. Vary whether the request or its reply disappears, and include requests closed before recovery.</p>
+<p>Count duplicate requests, missed changes and unnecessary interruptions. Fewer duplicates alone prove little if the replacement simply stops working.</p>

@@ -1,15 +1,15 @@
 <h2 id="vocabulary">Working vocabulary</h2>
 <p>These eleven terms belong to this architecture. The <a href="https://a2a-protocol.org/latest/specification/">Agent2Agent (A2A) specification</a> defines three related protocol objects: an Agent Card describes a service, a Task tracks work, and an Artifact carries a result. Those definitions govern what agents exchange, not how they organize the work.</p>
 <ul>
-  <li><strong>Identity</strong> — A stable reference to the party behind an action. The print buyer and the print desk have distinct identities.</li>
-  <li><strong>Agent</strong> — A continuing actor that accepts work under an identity. The print desk remains responsible even when an attempt stops.</li>
-  <li><strong>Task</strong> — A unit of work with an owner and a completion condition. For order 42, the desk owes the buyer confirmation that the printer accepted exactly one order for 500 posters.</li>
+  <li><strong>Identity</strong> — A stable reference to the party behind an action. Product and Engineering have distinct identities.</li>
+  <li><strong>Agent</strong> — A continuing actor that accepts work under an identity. Engineering remains responsible when its coordinator stops.</li>
+  <li><strong>Task</strong> — A unit of work with an owner and a completion condition. Task 42 ends with a reviewable pull request, not a merge.</li>
   <li><strong>Session</strong> — A record of interactions that carries context across runs, as in <a href="https://openai.github.io/openai-agents-python/sessions/">OpenAI Agents SDK sessions</a>. An A2A <code>contextId</code> groups related tasks and messages; it does not supply that history.</li>
-  <li><strong>Role</strong> — A temporary responsibility, such as checking the artwork for order 42. A message role instead identifies the sender as user or agent.</li>
-  <li><strong>Run</strong> — One attempt to do the work. A new run can check for a missing receipt without placing another order.</li>
+  <li><strong>Role</strong> — A responsibility within the work, such as reviewing a change. In A2A, a message role instead identifies the sender as user or agent.</li>
+  <li><strong>Run</strong> — One attempt by an executor. A replacement coordinator starts a new run on the same task.</li>
   <li><strong>Harness</strong> — The control loop that calls the model and routes tool requests. <a href="https://www.anthropic.com/research/managed-agents">Anthropic’s Managed Agents design</a> separates this loop from the session and sandbox.</li>
-  <li><strong>Workspace</strong> — The files and working state available across attempts, including the artwork and quote.</li>
+  <li><strong>Workspace</strong> — The files and working state available across attempts, such as the checkout of a task branch.</li>
   <li><strong>Sandbox</strong> — An isolated environment where code runs. Replacing it need not erase the workspace.</li>
-  <li><strong>Capability</strong> — Authority to take a specific action within limits: read the receipt for order 42, but not submit an order. The <a href="https://modelcontextprotocol.io/specification/latest/server/tools">MCP tools capability</a> advertises support for tools, not permission to use them.</li>
-  <li><strong>Artifact</strong> — A versioned output that another party can inspect or cite. Approval of poster proof 3 does not cover proof 4.</li>
+  <li><strong>Capability</strong> — Authority to take a specific action within limits: open a pull request on one repository, but not merge it. The <a href="https://modelcontextprotocol.io/specification/latest/server/tools">MCP tools capability</a> advertises support for tools, not permission to use them.</li>
+  <li><strong>Artifact</strong> — A versioned output another party can inspect or cite, such as a test report tied to a commit.</li>
 </ul>

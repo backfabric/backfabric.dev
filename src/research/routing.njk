@@ -1,0 +1,19 @@
+---
+layout: article.njk
+tags: [question]
+number: "07"
+topic: Routing
+title: "Can easier delegation slow the whole team down?"
+description: "Everyone can ask a specialist for advice. The time saved on each patch may cost the team a longer wait for final review."
+---
+<h2 id="shortcut">A shortcut through a shared reviewer</h2>
+<p>Several coding agents work on independent changes. Each can check its own patch or ask a specialist for advice. The specialist spots problems quickly, so each developer has a good reason to ask. But the same specialist also reviews the integrated change. Advice and final review compete for the same time.</p>
+<p>Give every developer a direct route to that specialist. Each can now make a locally sensible choice that delays the release. Would you remove the route, cap the queue or make the cost of waiting visible?</p>
+<details>
+  <summary>Is this just a shortage of reviewers?</summary>
+  <p>It could be. To separate the effect of routing from the effect of hiring, keep the specialist in both teams. Change only whether developers can request an early consultation. Then check whether earlier advice prevents enough rework to offset the longer queue.</p>
+</details>
+<h2 id="routing-test">Hold capacity constant</h2>
+<p>Give both teams comparable patches, the same models, the same review capacity and the same budget. Vary the order of the patches. Record when a change becomes ready for release, how long it waits for review and which defects escape.</p>
+<p>Now open the extra route but show each developer the length of the queue. If the slowdown disappears, the missing information matters more than the number of agents. If the extra route saves time without reducing quality, keep it.</p>
+<p>This is a question inspired by <a href="https://doi.org/10.1287/trsc.1050.0127">Braess’s paradox in traffic networks</a>. A busy queue by itself is no proof of the paradox. We would need to show how the new route changes individual choices and makes the resulting allocation worse.</p>

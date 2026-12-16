@@ -29,7 +29,7 @@ layout: base.njk
       </ol>
     </nav>
     <div>
-      <p class="annotation">{% if guide %}Worked example · Fictional business{% else %}Open question · Fictional case · Proposed test{% endif %}</p>
+      <p class="annotation">{% if guide %}Worked example · Software team{% else %}Open question · Illustrative case · Proposed test{% endif %}</p>
       <div class="prose">{{ content | safe }}</div>
       <footer class="endnote">
         {% set next = series[number | int] %}

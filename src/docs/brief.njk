@@ -7,23 +7,26 @@ title: "What did we agree to change?"
 description: "Turn a conversation into a short brief. Separate what the team wants from what an agent may actually do."
 ---
 <h2 id="draw-the-line">Draw the line at permission</h2>
-<p>Imagine a small mobile piano tuning service. Over lunch, the owner wonders aloud whether the tuner should leave home earlier. The booking clerk wants more time between visits. By the end of lunch, everyone agrees that second appointments start too late.</p>
-<p>What can someone do on Monday? Ask the owner to name one action they would authorize today. Write it beside the outcome they want. If the two lines say the same thing, ask what must stay untouched.</p>
+<p>“Add <code>--json</code> to <code>tasks list</code>. Leave the default output alone. Open a pull request so I can review it.” That gives an engineering agent a goal and a stopping point. It says nothing about the fields a script can rely on.</p>
+<p>The product lead owns that public schema. Ask the lead to confirm an example before treating the agent’s proposed fields as requirements.</p>
 
 <h2 id="share-the-brief">Share the brief</h2>
-<p>Use a sheet of paper. One person can take the agent’s part by working only from the sheet. If you use an AI agent, give it the same material. Leave the lunch conversation, client names and addresses out.</p>
-<pre><code>Decision and who holds it:
-Outcome the owner wants:
-Authorized now:
-Off limits:
-Evidence to use:
-Agent’s inference:
-Still unknown, and who can check:</code></pre>
+<p>Keep the current brief with the task. Give the engineering agent and the reviewer the same version. Mark anything still awaiting a decision.</p>
+<pre><code>Request and decision owner:
+Agreed output, including the empty case:
+Behavior that must stay unchanged:
+Who may edit, and where:
+What the agent may publish:
+Stop before:
+Agent proposals, not yet agreed:
+Open question and who can settle it:</code></pre>
 
-<h2 id="worked-brief">A brief for the tuning round</h2>
-<p><strong>Owner’s intent:</strong> Start the second visit on time without dropping a booking. The owner will decide whether to change the schedule.</p>
-<p><strong>Permission:</strong> Compare the last six morning rounds. Use planned and actual finish, travel and start times, plus service types. Do not move appointments or contact clients.</p>
-<p><strong>Agent’s inference:</strong> The travel allowance may be too short. <strong>Open question:</strong> Does the first visit already run late? The clerk can check the finish times.</p>
+<h2 id="worked-brief">A brief for the engineering agent</h2>
+<p><strong>Product lead, brief v1:</strong> With <code>--json</code>, write an array to standard output in the same order as the default list. Each task has exactly two string fields, <code>id</code> and <code>title</code>. An empty list prints <code>[]</code>.</p>
+<pre><code>tasks list --json
+[{"id":"t7","title":"Update the guide"}]</code></pre>
+<p><strong>Permission:</strong> The engineering agent may edit the command, its tests and its usage examples on the task branch. It may open one pull request for review. Preserve the existing output byte for byte without the flag. Never merge.</p>
+<p><strong>Agent proposal:</strong> Include <code>status</code> because the default table shows it. The product lead hasn’t requested that field. Leave it out unless the lead changes the shared brief.</p>
 
 <h2 id="read-it-back">Read it back</h2>
-<p>Ask a colleague to circle every action they could take without calling the owner. If they circle “leave home earlier,” a suggestion has slipped through as permission.</p>
+<p>Ask the reviewer to name the allowed fields and the last action the engineering agent may take. If either answer depends on a private conversation, put the decision in the brief before work starts.</p>

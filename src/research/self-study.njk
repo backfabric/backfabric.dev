@@ -4,17 +4,17 @@ tags: [question]
 number: "06"
 topic: Learning
 title: "Can an agent improve the lab that studies it?"
-description: "An agent proposes a change to its own work at Backfabric. What would persuade a second team to adopt it?"
+description: "An agent proposes reviewing only the latest edits to a pull request. Could a second team save time without missing defects?"
 ---
-<h2 id="two-clocks">Two clocks in the same record</h2>
-<p>Suppose Backfabric asks an agent to reconstruct decisions from public council meetings. A vote appears at 8:14 in the minutes and 1:06:20 in the video. One clock started at midnight, the other when someone pressed record.</p>
-<p>After a researcher corrects several citations, the agent proposes a change to its own routine. Find the opening roll call in both records, calculate the difference once, then use it to locate every vote. The agent offers to turn the calculation into a tool for a second team.</p>
+<h2 id="second-review">The second review</h2>
+<p>Suppose an AI agent at Backfabric reviews a pull request that adds retries to a client. It flags an unbounded loop. The author adds a limit and asks for another review.</p>
+<p>The agent proposes a shortcut for future reviews. Instead of rereading the whole pull request, it would start from its previous findings and inspect only the diff since its last review. The new diff limits the loop to three attempts and adds a passing test for that limit.</p>
 <details>
-  <summary>Would you give the second team the tool or teach them the method?</summary>
-  <p>At recess the camera stops for twenty minutes. The meeting clock keeps running. Every citation before the break still checks out.</p>
-  <p>A team taught the method might spot the gap. A tool could ask for a second reference point near the end. Which would cost less to check across a hundred meetings?</p>
+  <summary>Would you close the finding and recommend approval?</summary>
+  <p>The first version retried only reads. The latest diff also wraps a call to <code>createRecord()</code> in the retry helper. The body of <code>createRecord()</code> hasn’t changed since the first review. It generates a fresh request ID on every call.</p>
+  <p>The server uses that ID to recognize duplicate writes. If it accepts a write but the response gets lost, the next attempt looks like a new write. The limit fixes the loop but still allows three copies of the same record. Would you reread the whole change or inspect just the functions the diff puts inside a retry loop?</p>
 </details>
 <h2 id="permission-to-change">Who can change the routine?</h2>
-<p>The agent can propose a trial. A researcher decides whether to run it and, separately, whether to replace the lab’s routine. Permission to calculate timestamps grants no authority to publish citations.</p>
-<p>Set aside unseen meetings, including interrupted recordings, before developing the tool. Randomly assign comparable batches to a control group using the existing routine, a group taught the method and a group given the tool.</p>
-<p>Count wrong citations after review. Include time spent teaching, building the tool and making human corrections. Faster first drafts could simply move work onto reviewers. If neither approach saves total time at equal accuracy on unfamiliar meetings, keep the old routine.</p>
+<p>The agent can propose a trial. A maintainer decides whether to run it and, separately, whether to change the review policy. A recommendation from the agent never merges a pull request.</p>
+<p>Before tuning the shortcut, set aside two-round pull requests from another team that add retries. Include clean revisions and defects with failing tests hidden from reviewers. For each pull request, give reviewers the same first-round findings. Randomly assign them to agents that inspect the full change, only the latest diff or the latest diff plus the bodies of functions newly wrapped in a retry.</p>
+<p>Have reviewers decide whether to approve. Compare missed defects and unnecessary requests for changes. Count time spent by reviewers and authors, including corrections, and record agent costs separately. If neither shortcut saves human time without increasing either kind of error, keep the full review.</p>

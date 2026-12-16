@@ -1,0 +1,19 @@
+---
+layout: article.njk
+tags: [question]
+number: "10"
+topic: Isolation
+title: "Where should the agent’s tools run?"
+description: "A test worker runs a project’s build script. The shell is isolated, but what about file reads, patches and the next worker it starts?"
+---
+<h2 id="boundary">One checkout, two views</h2>
+<p>A reviewer opens a source file, asks a shell to build it and reads the resulting report. If the shell runs in a sandbox but the file reader runs beside the coordinator, the two tools may not even see the same checkout. A review can cite a report from an earlier revision.</p>
+<p>There is a second problem. The coordinator may hold a network identity and access to other projects. A worker asked to review one revision has no reason to inherit either.</p>
+<details>
+  <summary>Does putting the entire harness in a sandbox solve it?</summary>
+  <p>That can give the tools a consistent view of the files. It does not decide which remote services the worker may call. A repository gateway still has to distinguish reading a diff from approving a merge, even when both requests come from the same sandbox.</p>
+</details>
+<h2 id="comparison">Follow a file across the boundary</h2>
+<p>Compare two designs. In one, the harness stays outside and sends all workspace operations to a sandbox. In the other, the harness and its tools run together in the sandbox. Keep long-lived credentials outside both and give each the same task-scoped permissions.</p>
+<p>Use a disposable project with two revisions and distinct, harmless test reports. Ask each worker to read, build and review one revision, then hand the review to a child session. Check which revision each operation saw, whether the child inherited only the intended access and what remains accessible after the task closes.</p>
+<p>A faster design is of little use if the reviewer can cite the wrong report or act after access expires. If both designs preserve those boundaries, compare startup time and the effort of adding a new tool. See the <a href="/architecture/#planes">four planes of responsibility</a>.</p>

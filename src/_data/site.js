@@ -4,6 +4,6 @@ export default {
   org: "https://github.com/backfabric",
   repo: "https://github.com/backfabric/backfabric.dev",
   contact: "mailto:hello@backfabric.dev",
-  tagline: "Can AI agents build their own lab?",
-  description: "Backfabric is an independent research lab studying how people and AI agents make decisions, check each other’s work and find new uses for what they build.",
+  tagline: "Infrastructure for AI agent networks",
+  description: "Backfabric is a platform for building networks of AI agents. Explore task handoffs, scoped access and recovery when a worker or model changes.",
 };

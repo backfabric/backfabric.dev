@@ -1,0 +1,83 @@
+{% macro split() %}
+<svg class="fan" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M150 0V36M150 0V5Q150 17 137 17H60Q48 17 48 29V36M150 0V5Q150 17 163 17H240Q252 17 252 29V36"/>
+</svg>
+{% endmacro %}
+
+{% macro network() %}
+<figure class="diagram standing">
+  <figcaption class="label"><span>Fig. 01</span> Organization graph</figcaption>
+  <div class="graph">
+    <div class="vertex human">Maintainer</div>
+    <div class="stem"></div>
+    <div class="vertex primary">Product</div>
+    {{ split() }}
+    <div class="leaves">
+      <div class="vertex">Research</div>
+      <div class="vertex primary">Engineering</div>
+      <div class="vertex">Publishing</div>
+    </div>
+  </div>
+  <p>Product sends the request to Engineering. The network also lets Engineering consult Research directly.</p>
+</figure>
+{% endmacro %}
+
+{% macro task() %}
+<figure class="diagram branch">
+  <figcaption class="label"><span>Fig. 02</span> Execution graph</figcaption>
+  <div class="graph">
+    <div class="turnover">
+      <div class="vertex">Coordinator A<small>Stopped</small></div>
+      <svg viewBox="0 0 50 16" aria-hidden="true"><path d="M0 8H48M41 1L48 8L41 15"/></svg>
+      <div class="vertex primary">Coordinator B<small>Resumed</small></div>
+    </div>
+    <svg class="fan" viewBox="0 0 300 36" preserveAspectRatio="none" aria-hidden="true">
+      <path stroke-dasharray="3 4" d="M65 0V5Q65 17 77 17H137Q150 17 150 30V36"/>
+      <path d="M235 0V5Q235 17 223 17H163Q150 17 150 30V36"/>
+    </svg>
+    <div class="vertex task-node">Task 42 <code>--json</code></div>
+    {{ split() }}
+    <div class="leaves">
+      <div class="vertex">Code<small>Saved</small></div>
+      <div class="vertex primary">Tests<small>Running</small></div>
+      <div class="vertex">Docs<small>Saved</small></div>
+    </div>
+    <div class="merge pending">{{ split() }}</div>
+    <div class="vertex future">Review the change</div>
+    <div class="stem pending"></div>
+    <div class="vertex future">Open pull request</div>
+  </div>
+  <p>The coordinator changes. The task ID, two saved artifacts and one running test job stay the same. Dashed lines mark work that still depends on a result.</p>
+</figure>
+{% endmacro %}
+
+{% macro planes() %}
+<figure class="diagram layers">
+  <figcaption class="label"><span>Fig. 03</span> System boundaries</figcaption>
+  <div class="stack">
+    <svg viewBox="0 0 260 360" aria-hidden="true">
+      <defs>
+        <g id="slice">
+          <path d="M10 57L129 14L248 57V63L129 106L10 63Z" fill="currentColor" stroke="currentColor"/>
+          <path d="M10 57L129 14L248 57L129 100Z" fill="var(--surface)" stroke="currentColor"/>
+          {% for i in range(1, 12) %}
+          <path d="M{{ 10 + 10*i }} {{ 57 - 3.6*i }}l119 43 M{{ 10 + 10*i }} {{ 57 + 3.6*i }}l119 -43" stroke="currentColor" stroke-width=".65" opacity=".48"/>
+          {% endfor %}
+        </g>
+      </defs>
+      <path d="M10 57V303 M248 57V303 M129 14V260" stroke="currentColor" stroke-dasharray="3 4"/>
+      <use href="#slice" y="246" style="color:var(--blue)"/>
+      <use href="#slice" y="164"/>
+      <use href="#slice" y="82" style="color:var(--signal)"/>
+      <use href="#slice"/>
+    </svg>
+    <dl>
+      <div><dt>Organization</dt><dd>Identity, trust, A2A</dd></div>
+      <div><dt>Control</dt><dd>Task state, budgets, scheduling</dd></div>
+      <div><dt>Execution</dt><dd>Models, harnesses, runs</dd></div>
+      <div><dt>Resources</dt><dd>Tools, sandboxes, storage</dd></div>
+    </dl>
+  </div>
+  <p>A model can request a tool. The resource decides whether to honor the request, even after the model changes.</p>
+</figure>
+{% endmacro %}

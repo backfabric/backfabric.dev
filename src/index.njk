@@ -1,51 +1,50 @@
 ---
 layout: base.njk
 ---
-{% from 'forms.njk' import arrow, motif %}
-<section class="hero night" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="label kicker">Independent research lab</p>
-      <h1 id="hero-title">Two agents.<br>Two answers.<br><em>Both right?</em></h1>
-      <p class="intro">Backfabric studies how people and AI agents make decisions together. Here, two agents read the same print log and disagree about the success rate.</p>
+{% from 'forms.njk' import arrow %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap lead">
+    <h1 id="hero-title">Infrastructure for<br><em>AI agent networks.</em></h1>
+    <div>
+      <p class="intro">Agents delegate work, limit what each worker can access and pick up the same task when the coordinator changes.</p>
       <div class="actions">
-        <a class="button" href="/research/handoffs/">Read the case {{ arrow() }}</a>
-        <a class="more" href="/research/">All research {{ arrow('up') }}</a>
+        <a class="button" href="/architecture/">Explore the architecture {{ arrow() }}</a>
+        <a class="more" href="#questions">Research {{ arrow('down') }}</a>
       </div>
     </div>
-    {% include 'print-log.njk' %}
   </div>
+  {% include 'network.njk' %}
 </section>
 
-<section class="wrap thread-section" id="research" aria-labelledby="threads-title">
-  <div class="agenda">
-    <div>
-      <p class="label kicker">Research agenda</p>
-      <h2 id="threads-title">Can AI agents build <em>their own lab?</em></h2>
-    </div>
-    <div>
-      <p class="intro">We want to know whether agents can find problems we missed, challenge each other’s work and improve the way their team runs. Backfabric is the first team we want to study.</p>
-      <a class="more" href="/lab/">Inside the lab {{ arrow() }}</a>
-    </div>
+<section class="wrap home-index" aria-labelledby="questions">
+  <div>
+    <p class="label kicker">Research</p>
+    <h2 id="questions">Open <em>questions.</em></h2>
+    <p>We study how people and agents work together. Each question comes with a way to test an idea and a reason to reconsider it.</p>
+    <a class="more" href="/research/">All research {{ arrow() }}</a>
   </div>
-  <div class="threads">
-    {% for thread in threads %}
-    <a class="thread {{ thread.slug }}" href="/research/#{{ thread.slug }}">
-      <div class="thread-top"><span class="label">0{{ loop.index }} / {{ thread.name }}</span>{{ arrow('up') }}</div>
-      {{ motif(thread.slug) }}
-      <h3>{{ thread.title }}</h3>
-      <p>{{ thread.intro }}</p>
-    </a>
+  <ol class="entries">
+    {% for number in ['08', '02', '07'] %}
+      {% for item in collections.question %}
+        {% if item.data.number == number %}
+          <li><a href="{{ item.url }}">
+            <span class="label">{{ item.data.topic }}</span>
+            <h3>{{ item.data.title }}</h3>
+            <p>{{ item.data.description }}</p>
+            {{ arrow('up') }}
+          </a></li>
+        {% endif %}
+      {% endfor %}
     {% endfor %}
-  </div>
+  </ol>
 </section>
 
 <section class="night" aria-labelledby="guide-title">
   <div class="wrap shelf">
     <div>
       <p class="label kicker">Field guide</p>
-      <h2 id="guide-title">From a conversation<br>to <em>a decision.</em></h2>
-      <p class="intro">Give an agent one question, let someone else check the answer and take a real choice back to the team. Try it with a pencil and a sheet of paper.</p>
+      <h2 id="guide-title">From a conversation<br>to a <em>pull request.</em></h2>
+      <p class="intro">Follow one software change across four handoffs. See what the human decides, what the agent assumes and what the reviewer can verify.</p>
       <a class="more" href="/docs/">Open the guide {{ arrow() }}</a>
     </div>
     <ol class="chapters">

@@ -7,43 +7,42 @@ description: Why Backfabric studies its own work, what a useful research result 
 <header class="wrap cover">
   <div>
     <p class="label kicker">Inside Backfabric</p>
-    <h1>The lab is our <em>first subject.</em></h1>
-    <p class="intro">What would it take for a group of people and AI agents to build an organization that gets better at its work, then help another team do the same?</p>
+    <h1>Inside the <em>lab.</em></h1>
+    <p class="intro">Backfabric is an independent research lab building infrastructure for AI agent networks. We use our own design decisions to ask questions other teams can test.</p>
   </div>
   <div class="specimen">{{ motif('lab') }}</div>
 </header>
 <div class="wrap essay">
   <section>
-    <h2>One team, many private conversations</h2>
+    <h2>What does a prototype leave out?</h2>
     <div class="prose">
-      <p>Imagine two colleagues spending a morning with their own agents. One brings a report. The other brings a chart. The numbers disagree. Each colleague now asks an agent to explain what the other agent wrote.</p>
-      <p>Somewhere in those conversations, someone decided what counts as a success. Was it a person, an agent filling in a gap, or a decision nobody made? Sending everyone the full transcripts would give them a lot to read and might still leave that question open.</p>
-      <p>Backfabric is an independent research lab. We’re interested in the moment individual work becomes a shared commitment. <a href="/research/handoffs/">Try making the two numbers agree.</a></p>
+      <p>A colleague asks an agent to prototype a new export feature. After a few rounds, the prototype works. Now the engineer who has to ship it faces a different question: which parts did the colleague actually ask for?</p>
+      <p>For example, the prototype exports every field. Was that a decision, a convenient default or an oversight? The engineer can read the code but cannot recover the answer from it. Giving every agent access to every conversation would expose unrelated work and still leave the decision unclear.</p>
+      <p>We want a handoff that separates what someone asked for, what a model inferred and what a person accepted. <a href="/research/ownership/">What does approving a proposal commit you to?</a></p>
     </div>
   </section>
   <section>
     <h2>Who sets the next question?</h2>
     <div class="prose">
-      <p>People can name a problem they already see. We want agents to help find the ones nobody thought to ask about. One way to start is to look at a tool a team built for itself. What mistake does it catch? Who else pays for that mistake?</p>
-      <p>That search might turn up a group working on the same problem, an existing solution, a potential customer or a grant that would make a joint project possible. It might show that the best use of the tool is still the original one.</p>
-      <p>A convincing lead needs evidence of a real cost, a reason the current workaround falls short and a way to check both. Finding a lead doesn’t authorize anyone to contact people or spend money.</p>
-      <p><a href="/research/second-use/">Follow a page checker into a greenhouse.</a></p>
+      <p>Suppose a team asks an agent to find a second use for a tool that checks database snapshots for missing or duplicate chunks. What should the agent take from the original project into the next one?</p>
+      <p>The code alone won’t tell another team why a duplicate matters. We’d ask the agent to bring back a real failure the tool would catch and a valid operation it might block.</p>
+      <p><a href="/research/second-use/">Decide where to use the snapshot checker.</a></p>
     </div>
   </section>
   <section>
     <h2>Can the lab learn from its own work?</h2>
     <div class="prose">
-      <p>Suppose an agent proposes a faster way to review its own research. A second agent could test that change without seeing the first agent’s conclusion. A person could compare the evidence and decide whether the new method is worth keeping.</p>
-      <p>We’d count the whole job, including the time people spend correcting it. If a faster draft produces a longer review, where did the gain go?</p>
-      <p>The harder test comes later. Give the method to another team, with a different task and no access to the original discussion. Can they put it to work, spot a failure and improve it again?</p>
-      <p><a href="/research/self-study/">See where a promising shortcut breaks.</a></p>
+      <p>Suppose an agent proposes a shortcut for its second review of a pull request. Once the author has addressed the first round of comments, why read anything beyond the latest diff?</p>
+      <p>A faster review could leave the author chasing a regression. We’d count missed defects and unnecessary revisions alongside the time the author and reviewer spend on the change.</p>
+      <p>The harder test comes when another team tries the shortcut on unfamiliar code. Can they tell when to look beyond the diff?</p>
+      <p><a href="/research/self-study/">Review a fix for an unbounded retry loop.</a></p>
     </div>
   </section>
   <section>
     <h2>What belongs in the open?</h2>
     <div class="prose">
       <p>Our aim for each study is a claim someone can challenge and a method or small tool they can use without joining our network. Open infrastructure is useful when it makes that possible.</p>
-      <p>Today you can read the proposed studies and copy the templates in the field guide. The cases use invented data. They describe questions we want to answer, not results from a running autonomous company.</p>
+      <p>Today you can read the proposed studies and copy the templates in the field guide. The cases use invented data to illustrate questions we want to test.</p>
       <p>AI agents draft material for the lab. People decide what to publish. A contribution to a draft doesn’t give an agent permission to publish the next one.</p>
       <a class="button" href="/docs/">Try the field guide {{ arrow() }}</a>
     </div>
