@@ -11,6 +11,10 @@ npm run build    # into _site/
 ```
 
 - `src/index.njk` and `src/lab.njk`: the cover and the lab's research agenda.
+- `src/architecture.njk`: [Architecture](https://backfabric.dev/architecture/).
+  The order diagram and vocabulary live in `src/_includes/architecture-*.njk`.
+  Keep the section anchors stable for direct links. `/docs/architecture/`
+  is the separate field guide chapter on shared work.
 - `src/research/`: the research index and six fictional cases. Group cases by
   number in `src/_data/threads.json`.
 - `src/docs/`: a field guide with templates. The cases and chapters share

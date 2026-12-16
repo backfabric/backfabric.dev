@@ -37,6 +37,7 @@
   <nav aria-label="Main">
     <a href="/research/"{% if '/research/' in page.url %} aria-current="location"{% endif %}>Research</a>
     <a href="/docs/"{% if '/docs/' in page.url %} aria-current="location"{% endif %}>Field guide</a>
+    <a href="/architecture/"{% if page.url == '/architecture/' %} aria-current="page"{% endif %}>Architecture</a>
     <a href="/lab/"{% if page.url == '/lab/' %} aria-current="page"{% endif %}>The lab</a>
   </nav>
   <a class="contact" href="#contact">Get in touch {{ arrow('down') }}</a>
