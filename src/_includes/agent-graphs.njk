@@ -18,13 +18,33 @@
       <div class="vertex">Publishing</div>
     </div>
   </div>
-  <p>Product sends the request to Engineering. The network also lets Engineering consult Research directly.</p>
+  <p>The lines show who can exchange requests. The lower link lets Engineering consult Research directly, even when Product assigned the original work.</p>
 </figure>
 {% endmacro %}
 
 {% macro task() %}
 <figure class="diagram branch">
   <figcaption class="label"><span>Fig. 02</span> Execution graph</figcaption>
+  <div class="graph">
+    <div class="vertex task-node">Security review<small>Policy v7</small></div>
+    {{ split() }}
+    <div class="leaves">
+      <div class="vertex">Read diff<small>Done</small></div>
+      <div class="vertex primary">Test rules<small>Running</small></div>
+      <div class="vertex">Check logs<small>Done</small></div>
+    </div>
+    <div class="merge pending">{{ split() }}</div>
+    <div class="vertex future">Compare findings</div>
+    <div class="stem pending"></div>
+    <div class="vertex future">Return review to Product</div>
+  </div>
+  <p>Engineering needs all three findings for the same policy revision before it can report back. Dashed lines show what still has to wait.</p>
+</figure>
+{% endmacro %}
+
+{% macro recovery() %}
+<figure class="diagram branch">
+  <figcaption class="label"><span>Fig. 04</span> Recovery example</figcaption>
   <div class="graph">
     <div class="turnover">
       <div class="vertex">Coordinator A<small>Stopped</small></div>

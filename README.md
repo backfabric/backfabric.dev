@@ -12,7 +12,7 @@ npm run build    # into _site/
 
 - `src/index.njk` and `src/lab.njk`: the cover and the lab's research agenda.
 - `src/architecture.njk`: [Architecture](https://backfabric.dev/architecture/).
-  The three diagrams live in `src/_includes/agent-graphs.njk` and the glossary in `src/_includes/architecture-vocabulary.njk`.
+  The four diagrams live in `src/_includes/agent-graphs.njk` and the glossary in `src/_includes/architecture-vocabulary.njk`.
   Keep the section anchors stable for direct links. `/docs/architecture/`
   is the separate field guide chapter on shared work.
 - `src/research/`: open questions, illustrative software cases and proposed tests.
@@ -23,15 +23,15 @@ npm run build    # into _site/
 
 ## Artwork
 
-The cover in `src/_includes/network.njk` follows one task across three
-workers and a change of coordinator. Native radio buttons switch between
-stages without JavaScript. Keep the pin positions in `site.css` aligned
-with the junctions in the artwork.
+The homepage loads `src/assets/mesh.css` and `src/assets/mesh.js` only on
+`/`. The controls in `src/_includes/network.njk` highlight three parallel
+tasks. The network uses WebGL with a Canvas 2D fallback and starts paused
+when the visitor requests reduced motion.
 
-To reproduce the thread bundles and section motifs, run
+To reproduce the section motifs, run
 `bb art/threads.clj > src/assets/threads.svg` with Babashka. The generated
-SVG is checked in, so site builds only need Node.js. The wordmark and
-favicon use outlines from Inter. `network.png` and `research.png` are
-1200 × 630 link previews.
+SVG is checked in, so site builds only need Node.js. The header and
+footer reuse the layers in `favicon.svg`. `mesh.png` and `research.png`
+are 1200 × 630 link previews.
 
 Licensed under the [MIT license](LICENSE).

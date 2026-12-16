@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+{% set home = page.url == '/' %}
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }} · {{ site.tagline }}{% endif %}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1{% if home %}, viewport-fit=cover{% endif %}">
+<title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }} — {{ site.tagline }}{% endif %}</title>
 <meta name="description" content="{{ description or site.description }}">
-<meta name="theme-color" content="#f6f6f1">
+<meta name="theme-color" content="{{ '#050a15' if home else '#eef2fb' }}">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <meta property="og:site_name" content="{{ site.name }}">
@@ -17,22 +18,29 @@
 <meta property="og:image" content="{{ site.url }}/assets/research.png">
 <meta property="og:image:alt" content="Backfabric research. Open questions about coordination, delegation, discovery, networks and runtime.">
 {% else %}
-<meta property="og:image" content="{{ site.url }}/assets/network.png">
-<meta property="og:image:alt" content="Backfabric. Infrastructure for AI agent networks. Three interwoven paths split and meet again.">
+<meta property="og:image" content="{{ site.url }}/assets/mesh.png">
+<meta property="og:image:alt" content="Backfabric. Open infrastructure for AI agent networks. Three tasks run in parallel across a network of agents.">
 {% endif %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ assets.icon }}" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ assets.css }}">
+<link rel="stylesheet" href="{{ assets.meshCss if home else assets.css }}">
+{% if home %}
+<script src="{{ assets.meshJs }}" defer></script>
+{% else %}
 <script type="module" src="{{ assets.js }}"></script>
+{% endif %}
 </head>
 <body>
+{% if home %}
+{{ content | safe }}
+{% else %}
 {% from 'forms.njk' import arrow, wordmark %}
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
-  {{ wordmark() }}
+  {{ wordmark(assets.icon) }}
   <nav aria-label="Main">
     <a href="/architecture/"{% if page.url == '/architecture/' %} aria-current="page"{% endif %}>Architecture</a>
     <a href="/research/"{% if '/research/' in page.url %} aria-current="location"{% endif %}>Research</a>
@@ -52,7 +60,7 @@
     <a class="mail" href="{{ site.contact }}">hello@backfabric.dev {{ arrow('up') }}</a>
   </div>
   <div class="colophon">
-    {{ wordmark() }}
+    {{ wordmark(assets.icon) }}
     <p>Written with AI agents. Published by people.</p>
     <a href="{{ site.org }}">GitHub {{ arrow('up') }}</a>
     <details>
@@ -61,5 +69,6 @@
     </details>
   </div>
 </footer>
+{% endif %}
 </body>
 </html>

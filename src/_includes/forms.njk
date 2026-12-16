@@ -1,5 +1,5 @@
-{% macro wordmark() -%}
-<a class="brand" href="/" aria-label="Backfabric home"><svg viewBox="0 0 9981 1582" aria-hidden="true"><use href="/assets/wordmark.svg#name"/></svg></a>
+{% macro wordmark(icon, link = '/') -%}
+<a class="brand" href="{{ link }}" aria-label="Backfabric home"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="{{ icon }}#layers"/></svg><span>Backfabric</span></a>
 {%- endmacro %}
 
 {% macro arrow(dir = 'forward') -%}

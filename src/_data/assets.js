@@ -1,4 +1,4 @@
-// URLs of the site's own stylesheet and script with a hash of their content.
+// Version the assets each layout loads by the hash of their content.
 // Browsers and the CDN keep assets for hours, pages for minutes: without the
 // hash a deployment pairs new pages with the stylesheet of the previous one.
 import { createHash } from "node:crypto";
@@ -13,4 +13,7 @@ function versioned(name) {
 export default {
   css: versioned("site.css"),
   js: versioned("site.js"),
+  icon: versioned("favicon.svg"),
+  meshCss: versioned("mesh.css"),
+  meshJs: versioned("mesh.js"),
 };

@@ -1,56 +1,75 @@
 ---
 layout: base.njk
 ---
-{% from 'forms.njk' import arrow %}
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap lead">
-    <h1 id="hero-title">Infrastructure for<br><em>AI agent networks.</em></h1>
-    <div>
-      <p class="intro">Agents delegate work, limit what each worker can access and pick up the same task when the coordinator changes.</p>
-      <div class="actions">
-        <a class="button" href="/architecture/">Explore the architecture {{ arrow() }}</a>
-        <a class="more" href="#questions">Research {{ arrow('down') }}</a>
-      </div>
-    </div>
-  </div>
+{% from 'forms.njk' import wordmark %}
+{% macro icon(direction = '') -%}
+<svg class="{{ direction }}" aria-hidden="true"><use href="#arr"/></svg>
+{%- endmacro %}
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="arr" viewBox="0 0 24 24">
+      <path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+<a href="#network" class="skip">Skip to the architecture</a>
+<main id="main">
   {% include 'network.njk' %}
-</section>
-
-<section class="wrap home-index" aria-labelledby="questions">
-  <div>
-    <p class="label kicker">Research</p>
-    <h2 id="questions">Open <em>questions.</em></h2>
-    <p>We study how people and agents work together. Each question comes with a way to test an idea and a reason to reconsider it.</p>
-    <a class="more" href="/research/">All research {{ arrow() }}</a>
-  </div>
-  <ol class="entries">
-    {% for number in ['08', '02', '07'] %}
-      {% for item in collections.question %}
-        {% if item.data.number == number %}
-          <li><a href="{{ item.url }}">
-            <span class="label">{{ item.data.topic }}</span>
-            <h3>{{ item.data.title }}</h3>
-            <p>{{ item.data.description }}</p>
-            {{ arrow('up') }}
-          </a></li>
-        {% endif %}
-      {% endfor %}
-    {% endfor %}
-  </ol>
-</section>
-
-<section class="night" aria-labelledby="guide-title">
-  <div class="wrap shelf">
-    <div>
-      <p class="label kicker">Field guide</p>
-      <h2 id="guide-title">From a conversation<br>to a <em>pull request.</em></h2>
-      <p class="intro">Follow one software change across four handoffs. See what the human decides, what the agent assumes and what the reviewer can verify.</p>
-      <a class="more" href="/docs/">Open the guide {{ arrow() }}</a>
+  <section id="network" class="architecture" aria-labelledby="network-title">
+    <div class="arch-title">
+      <div class="eyebrow"><i></i> Architecture</div>
+      <h2 id="network-title">Inside the <br>network.</h2>
     </div>
-    <ol class="chapters">
-    {% for item in collections.guide | sort(false, false, 'data.number') %}
-      <li><a href="{{ item.url }}"><span class="label">{{ item.data.number }}</span> {{ item.data.topic }} {{ arrow('up') }}</a></li>
-    {% endfor %}
-    </ol>
-  </div>
-</section>
+    <div class="principles">
+      <section>
+        <small>01 &nbsp; / &nbsp; Interoperability</small>
+        <h3>Open protocols</h3>
+        <p>Agents exchange tasks and results over <a href="https://a2a-protocol.org/latest/specification/">Agent2Agent</a>. A research agent can ask an engineering agent for a review without sharing a model, a harness or a conversation.</p>
+      </section>
+      <section>
+        <small>02 &nbsp; / &nbsp; Concurrency</small>
+        <h3>Independent schedules</h3>
+        <p>A model evaluation is waiting for new examples. A security review is running. The search index is ready. Each task has its own dependencies, so only the evaluation waits.</p>
+      </section>
+      <section>
+        <small>03 &nbsp; / &nbsp; Isolation</small>
+        <h3>Scoped access</h3>
+        <p>A reviewer needs the proposed policy and a place to test it. Reading that policy doesn’t give the reviewer permission to change it in production.</p>
+      </section>
+      <a class="all" href="/architecture/">Read the architecture {{ icon('external') }}</a>
+    </div>
+  </section>
+
+  <section class="research" id="ideas" aria-labelledby="questions">
+    <header>
+      <div class="eyebrow"><i></i> Research</div>
+      <a class="all" href="/research/">All research {{ icon('external') }}</a>
+    </header>
+    <h2 id="questions">Open questions.</h2>
+    <div class="questions">
+      <a href="/research/routing/">
+        <small>01 &nbsp; / &nbsp; Routing</small>
+        <span>Can easier delegation slow the whole team down?</span>{{ icon() }}
+      </a>
+      <a href="/research/identity/">
+        <small>02 &nbsp; / &nbsp; Identity</small>
+        <span>When does a temporary reviewer need its own identity?</span>{{ icon() }}
+      </a>
+      <a href="/research/isolation/">
+        <small>03 &nbsp; / &nbsp; Isolation</small>
+        <span>Which operations must cross a sandbox boundary?</span>{{ icon() }}
+      </a>
+    </div>
+  </section>
+
+  <a class="guide" href="/docs/">
+    <span class="eyebrow"><i></i> Field guide</span>
+    <span>From a conversation<br>to a pull request.</span>{{ icon('external') }}
+  </a>
+</main>
+<footer>
+  {{ wordmark(assets.icon, '#start') }}
+  <a href="#start">Back to top {{ icon('up') }}</a>
+</footer>

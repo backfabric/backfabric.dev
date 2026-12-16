@@ -7,8 +7,8 @@ description: Four practical templates for teams working with AI agents. Write a 
 <header class="wrap cover">
   <div>
     <p class="label kicker">Field guide</p>
-    <h1>One decision, <em>start to finish.</em></h1>
-    <p class="intro">A product lead asks an engineering agent to add <code>--json</code> to a command that lists tasks. The existing output must stay the same. Who decides which fields the new output includes?</p>
+    <h1>Working with <em>agents.</em></h1>
+    <p class="intro">What did the team ask for? What did an agent infer? Who can approve the result? These four templates help people and agents answer those questions without forwarding an entire conversation.</p>
     <a class="button" href="/docs/brief/">Start with the brief {{ arrow() }}</a>
   </div>
   <div class="specimen">{{ motif('guide') }}</div>
@@ -16,7 +16,7 @@ description: Four practical templates for teams working with AI agents. Write a 
 <section class="wrap manual" aria-labelledby="chapters-title">
   <div>
     <h2 id="chapters-title">Four working notes</h2>
-    <p>Follow a fictional team from the first request to a single pull request for review. Each note includes a template you can copy. Start with the brief or pick up where your team got stuck.</p>
+    <p>In the worked example, a product lead asks Engineering to add JSON output to a command-line tool without changing its default behavior. Follow the change through review or pick the template your team needs.</p>
   </div>
   <ol class="entries">
     {% for item in collections.guide | sort(false, false, 'data.number') %}

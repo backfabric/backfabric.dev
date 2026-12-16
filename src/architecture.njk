@@ -2,10 +2,10 @@
 layout: base.njk
 tags: [architecture]
 title: Architecture
-description: "An agent owns a task. Its workers, models and machines can change. What has to stay in place for the next worker to pick up the same job?"
+description: "A network of agents can work on many tasks at once. Each task has an owner, a budget and a set of permissions. The team doing the work can change as the task unfolds."
 ---
 {% from 'forms.njk' import arrow, motif %}
-{% from 'agent-graphs.njk' import network, task, planes %}
+{% from 'agent-graphs.njk' import network, task, planes, recovery %}
 <article class="wrap article">
   <header class="article-head">
     <div>
@@ -30,29 +30,32 @@ description: "An agent owns a task. Its workers, models and machines can change.
     </nav>
     <div>
       <div class="prose">
-        <h2 id="two-graphs">Two graphs for one job</h2>
-        <p>A maintainer asks for a change to a command-line tool: “Add a JSON output option. Keep the existing output unchanged. Open one pull request for review, but don’t merge it.” Halfway through, the process coordinating three workers stops. Which parts of the team disappear with it?</p>
-        <p>The <strong>organization graph</strong> defines who can contact whom and who answers for a result. Product hands the task to Engineering. Both are agents with stable addresses. Neither address names a model or a running process.</p>
+        <h2 id="two-graphs">One network, many tasks</h2>
+        <p>Suppose a team is preparing a release. Research compares two models. Engineering reviews a change to the access policy. Publishing rebuilds the search index. Research runs out of labeled examples. What has to stop?</p>
+        <p>The <strong>organization graph</strong> tells us who can ask whom for work. Product can reach all three agents at stable addresses. Engineering can also ask Research for advice. Those relationships stay in place between releases.</p>
         {{ network() }}
-        <p>The <strong>execution graph</strong> belongs to this task. Engineering assigns three roles: implement the flag, test the behavior and write the usage examples. The coordinator can add a compatibility review without provisioning another permanent member of the network.</p>
+        <p>Each task has its own <strong>execution graph</strong>. It tells us which results have to arrive before a particular step can start. Engineering can assign three temporary workers to the policy review without adding three addresses to the network.</p>
         {{ task() }}
-        <p>The replacement needs to know which version the tests cover, where to send the result and what the maintainer authorized. It does not need a copy of every private conversation that led to the request.</p>
+        <p>Only the model evaluation needs the missing examples. The index can finish and the review can proceed. If the release requires all three results, it’s the release that waits. A connection between agents doesn’t make their tasks depend on each other.</p>
+        <p>When the examples arrive, the receiving agent matches them to the waiting task. It can resume that branch without reopening unrelated work or keeping a model running in the meantime.</p>
 
         <h2 id="planes">Four planes of responsibility</h2>
         <p>Each plane answers a different question. The boundaries describe responsibilities rather than a required number of services or machines.</p>
         {{ planes() }}
-        <p><strong>Organization · Who answers for the work?</strong> The network authenticates peers and applies policy to their relationships. Peers exchange requests, status updates and results through Agent2Agent (A2A). Each agent keeps its long-lived signing key outside the processes that run a job.</p>
-        <p><strong>Control · What happens next?</strong> The receiving agent keeps the task record, its branches and the events each branch awaits. A scheduler checks dependencies, permissions and remaining budget before starting a run. A test result can wake the right branch without keeping a model running while it waits.</p>
+        <p><strong>Organization · Who answers for the work?</strong> The network authenticates peers and applies policy to their relationships. Peers exchange requests, status updates and results through <a href="https://a2a-protocol.org/latest/specification/">Agent2Agent (A2A)</a>. Each agent keeps its long-lived signing key outside the processes that run a job.</p>
+        <p><strong>Control · What happens next?</strong> The receiving agent keeps a record of each task, its branches and the events each branch awaits. A scheduler checks dependencies, permissions and remaining budget before starting a run. A ready task can still queue for a scarce resource.</p>
         <p><strong>Execution · How do we solve it?</strong> A harness calls a model, supplies the context for its role and routes tool requests. The model can propose a different plan, ask for help or return an artifact. The scheduler decides which proposed runs fit the limits of the task.</p>
         <p><strong>Resources · What can this run touch?</strong> Workspaces hold files. Sandboxes isolate code. Gateways mediate access to models, tools and external services. A harness can send commands to a remote sandbox or run inside one. In either arrangement, the service performing a privileged action checks the caller’s authority.</p>
 
         <h2 id="delegation">A role is not a credential</h2>
-        <p>The test worker needs a snapshot of the code and an isolated environment. It has no reason to see the maintainer’s credentials or merge a pull request. Calling it a supervisor in a prompt changes none of those permissions.</p>
+        <p>The worker testing access rules gets a copy of the proposed policy and an isolated set of test accounts. It can try a change in the sandbox. It cannot apply that change to production. Calling it a supervisor in a prompt changes none of those permissions.</p>
         <p>Each assignment names the result, the inputs it can use, the actions it can take and the limit on cost. A worker can pass on only authority it holds and is allowed to delegate. The control plane accounts for child runs against the parent’s budget, even when they run in parallel.</p>
-        <p>Engineering can assign fifteen roles and run three at a time. A reviewer can return to a branch by its task and role without a permanent network address. A separate identity matters when another party accepts responsibility for work in its own right.</p>
+        <p>Engineering can assign fifteen roles and run three at a time. When the review ends, the temporary workers can disappear. The findings stay with the task. A reviewer needs a <a href="/research/identity/">separate identity</a> when another party must be able to verify who took responsibility for the verdict.</p>
 
         <h2 id="recovery">What survives a lost coordinator?</h2>
-        <p>The replacement can use a different model and a different harness. It starts with an explicit record of the task, including limits on what it may do. For example:</p>
+        <p>Consider a different task from the <a href="/docs/">field guide</a>. A maintainer asks Engineering to add a JSON output option to a command-line tool. The coordinator stops while the tests are running. Starting the whole team again would duplicate work.</p>
+        {{ recovery() }}
+        <p>A replacement can use a different model and harness. It needs a record of the assignment, its limits and the outstanding work:</p>
         <blockquote>
           <p><strong>Task 42 · Engineering</strong><br>Add <code>tasks list --json</code> as defined in <a href="/docs/brief/#worked-brief">brief v1</a>. Preserve the default output. One pull request, no merge.</p>
           <p><strong>Checkpoint</strong><br>Code and examples saved at revision <code>c71a2e8</code>. Test job <code>t-9</code> is checking that revision. No pull request yet.</p>
@@ -65,11 +68,12 @@ description: "An agent owns a task. Its workers, models and machines can change.
         {% include 'architecture-vocabulary.njk' %}
 
         <h2 id="precedents">Design precedents</h2>
-        <p>The <a href="https://agentapplication.io/paper">Agent Applications reference architecture</a> describes how a long-lived instance retains work across sessions. Backfabric looks at the same problem from the other end: follow one commitment as different workers take it on.</p>
+        <p>The <a href="https://agentapplication.io/paper">Agent Applications reference architecture</a> describes how a long-lived instance retains work across sessions. In Backfabric, one address can receive many requests. Each request carries its own limits, even when the same agent works on several of them.</p>
         <p>Three ideas from distributed systems help draw the boundaries. The <a href="https://learn.microsoft.com/en-us/dotnet/orleans/overview#the-actor-model">virtual actor model in Orleans</a> separates an address from the process serving it. <a href="https://docs.temporal.io/activity-definition#idempotency">Temporal’s guidance on retries</a> explains why durable execution still needs cooperation from the service that performs an action. In <a href="https://capnproto.org/rpc.html#security">Cap’n Proto’s capability model</a>, a reference can grant access to a particular operation without handing over a general credential.</p>
 
         <h2 id="open-questions">Open questions</h2>
         <ul>
+          <li><strong>Scheduling.</strong> If indexing fills every available slot, should an urgent review wait, interrupt a worker or draw on reserved capacity? What does each policy cost the other tasks?</li>
           <li><a href="/research/identity/">Identity.</a> When should a recurring reviewer become an independent peer rather than a temporary role? Who can revoke its authority when the task ends?</li>
           <li><a href="/research/handoffs/">Evidence.</a> How little of the original conversation can a reviewer see and still spot a condition that the handoff omits?</li>
           <li><a href="/research/routing/">Coordination.</a> Can giving every worker access to a specialist make the whole team slower?</li>
@@ -79,7 +83,7 @@ description: "An agent owns a task. Its workers, models and machines can change.
         </ul>
       </div>
       <footer class="endnote">
-        <a href="/docs/brief/"><span class="label">Field guide</span>Write the brief for this change {{ arrow() }}</a>
+        <a href="/docs/brief/"><span class="label">Field guide</span>Write a brief for an engineering agent {{ arrow() }}</a>
       </footer>
     </div>
   </div>

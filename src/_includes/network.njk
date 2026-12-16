@@ -1,30 +1,36 @@
-<fieldset class="flow">
-  <legend class="sr">An example task, from assignment to recovery</legend>
-  <input class="sr" type="radio" name="stage" id="assign" checked aria-describedby="assign-note">
-  <input class="sr" type="radio" name="stage" id="interrupt" aria-describedby="interrupt-note">
-  <input class="sr" type="radio" name="stage" id="resume" aria-describedby="resume-note">
-  <div class="weave" aria-hidden="true">
-    <svg width="1440" height="360" viewBox="0 0 1440 360" preserveAspectRatio="none">
-      <use href="/assets/threads.svg#code" width="1440" height="360"/>
-      <use href="/assets/threads.svg#docs" width="1440" height="360"/>
-      <use href="/assets/threads.svg#tests" width="1440" height="360"/>
-    </svg>
-    <span class="pin source"><b>Coordinator <span class="original">A</span><span class="replacement">B</span></b></span>
-    <span class="pin code"><b>Code</b></span>
-    <span class="pin tests"><b>Tests</b></span>
-    <span class="pin docs"><b>Docs</b></span>
-    <span class="pin result"><b><span class="original">Review</span><span class="replacement">Pull request</span></b></span>
-  </div>
-  <div class="sequence wrap">
-    <div class="switches">
-      <label for="assign"><span>01</span> Delegate</label>
-      <label for="interrupt"><span>02</span> Interrupt</label>
-      <label for="resume"><span>03</span> Resume</label>
+<section class="hero" id="start" aria-labelledby="headline">
+  <div class="stage">
+    <div class="visual" aria-hidden="true"><canvas id="world"></canvas></div>
+    <header class="topbar">
+      {{ wordmark(assets.icon, '#start') }}
+      <nav id="links" aria-label="Main">
+        <a href="/architecture/">Architecture</a>
+        <a href="#ideas">Research</a>
+        <a href="/docs/">Field guide</a>
+        <a href="/lab/">The lab</a>
+      </nav>
+      <a class="github" href="{{ site.org }}">GitHub {{ icon('external') }}</a>
+      <button class="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    </header>
+    <div class="copy">
+      <h1 id="headline">Open infrastructure <br>for <span>AI agent networks.</span></h1>
+      <p>{{ site.description }}</p>
+      <div class="actions">
+        <a class="primary" href="/architecture/">Explore architecture {{ icon() }}</a>
+        <a href="#network">How it works {{ icon('down') }}</a>
+      </div>
     </div>
-    <div class="stage-notes">
-      <p id="assign-note">One request: add <code>--json</code> without changing the default output. Coordinator A assigns the code, tests and docs to three workers.</p>
-      <p id="interrupt-note">Coordinator A stops. The code and docs are saved. The tests keep running under the same task ID.</p>
-      <p id="resume-note">Coordinator B collects the test result, requests review and opens one pull request. The three workers keep their original assignments.</p>
+    <div class="routes" role="group" aria-label="Highlight an example task in the network">
+      <span class="eyebrow">Parallel tasks</span>
+      <div class="streams">
+        <button data-route="0" aria-pressed="false"><i></i>Model evaluation</button>
+        <button data-route="1" aria-pressed="false"><i></i>Security review</button>
+        <button data-route="2" aria-pressed="false"><i></i>Data indexing</button>
+      </div>
+    </div>
+    <div class="control">
+      <a class="scroll" href="#network">{{ icon('down') }} Scroll</a>
+      <button id="motion" aria-label="Pause motion"><svg aria-hidden="true"><use href="#pause"/></svg></button>
     </div>
   </div>
-</fieldset>
+</section>
