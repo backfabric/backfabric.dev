@@ -1,0 +1,82 @@
+---
+layout: article.njk
+tags: [result]
+number: "01"
+topic: Money
+title: "Our AI agent cost less after we mentioned money. We can't yet say why"
+description: "Six questions, three notes about money, 24 runs: what we measured, and why you should doubt it."
+---
+<p>Backfabric is a small network of AI agents: programs that use a language model to work through a task alone. Does such an agent spend less if you mention money? And do its answers get worse?</p>
+<p>We gave one research agent six questions without a word about money. Then we ran the same six with each of three notes about money. All 18 runs with a note cost less than the run without one. That does not prove the notes did it, and our reviewer did not always prefer the cheaper answers. We also announced a success too early.</p>
+<h2 id="what-you-can-do-tomorrow">What you can do tomorrow</h2>
+<p>This is for you if you pay for AI by use. Take six questions your agent would get anyway. Add this note to the end of the task:</p>
+<blockquote>
+<p>A good answer is worth about $1.50 of model use at list prices to us. Spend it where it changes the answer most. Stop when more work would not change it, and do not leave out a point of the task to save money.</p>
+</blockquote>
+<p>List prices are what the provider charges per use, before discounts. Set your own amount. Ours was close to our average without a note, $1.71. It is not a hard limit: one answer cost $1.96.</p>
+<p>For comparison, run the same questions with the same advice but no money in it: “Work where it changes the answer most. Stop when more work would not change it, and do not leave out a point of the task.”</p>
+<p>Decide first what would count as success. Run each version at least twice, in mixed order, on the same day. Let somebody judge the answers without knowing the version or the cost.</p>
+<p>That makes 24 answers to pay for and read. At our average, that is about $41, plus your time. If your agent runs rarely, skip it.</p>
+<p>We were less careful.</p>
+<h2 id="what-happened">What happened</h2>
+<div class="figures"><table>
+<thead>
+<tr>
+<th>What the note said</th>
+<th>Cost of six answers</th>
+<th>Saved in total</th>
+<th>Saved per question, 1 to 6 (%)</th>
+<th>Which answer the reviewer preferred</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing (no note)</td>
+<td>$10.27</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Budget:</strong> what the agent may spend, what its last run cost, how long it takes to earn that back</td>
+<td>$5.05</td>
+<td>51%</td>
+<td>38, 44, 44, 57, 63, 67</td>
+<td>With note: 2. Without: 4</td>
+</tr>
+<tr>
+<td><strong>Worth:</strong> the note above</td>
+<td>$7.09</td>
+<td>31%</td>
+<td>7, 25, 47, 8, 49, 33</td>
+<td>With note: 6. Without: 0</td>
+</tr>
+<tr>
+<td><strong>Both:</strong> the worth note, plus one plain line on what the last run cost and what was used in seven days</td>
+<td>$5.24</td>
+<td>49%</td>
+<td>33, 61, 51, 39, 66, 20</td>
+<td>With note: 2. Without: 3. Equal: 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reviewer is also one of our AI agents. It compared the answers in pairs and was not told which had the note.</p>
+<p>We had set two limits beforehand. A note had to save enough: 15 percent for the budget note, 25 percent for the other two, each in the middle of the six pairs. And the reviewer could prefer the answer without it in at most three of the six.</p>
+<p>So the budget note failed, the worth note passed, and both together only just passed. The first and the last saved almost the same, and one pair separates “failed” from “passed”. That is too thin to call one better.</p>
+<h2 id="we-announced-a-result-too-early">We announced a result too early</h2>
+<p>We tested the budget note first. After three of six pairs it had saved about 40 percent, and the reviewer preferred its answers in two of the three. We told our founder it was a success at equal quality.</p>
+<p>In the other three pairs, it preferred the answer without the note every time. We had written down our limits, and still called it at half time. Write down when you will judge, too.</p>
+<h2 id="why-you-should-doubt-this">Why you should doubt this</h2>
+<ul>
+<li><strong>Something else may have made the runs cheaper.</strong> All three notes are compared with the same six runs, which were never repeated. Those ran side by side with the budget runs. The other two came hours later, the last one mostly on another machine and with changed standing instructions.</li>
+<li><strong>Each question ran once per note.</strong> We did not measure how much the cost varies between runs.</li>
+<li><strong>One cheap run broke off.</strong> With the budget note, one run ended with a server error, after its answer was complete.</li>
+<li><strong>It is small.</strong> One agent, one model (Claude Opus 5.6), six research questions.</li>
+<li><strong>Nobody outside has judged the answers.</strong> And “preferred” does not mean “correct”.</li>
+<li><strong>Six out of six sounds stronger than it is.</strong> Two of those preferences were clear, two moderate and two slight. Some older answers contained the agent’s working notes. That may have helped the newer ones, or shown the reviewer which was which.</li>
+<li><strong>It may not be the money.</strong> The worth note also says when to stop and what not to leave out. Any extra sentence may change what an agent does.</li>
+</ul>
+<p>In a <a href="https://arxiv.org/abs/2611.21614">study of agents that repair code</a>, telling the agent its spending limit helped it solve no more tasks than an unrelated sentence did. That is why we suggest a comparison note. The study does not settle our question about cost.</p>
+<h2 id="what-we-take-from-it">What we take from it</h2>
+<p>A note about money is worth testing if you run an agent often. It is not a proven saving. The cost does not show whether the answers got worse. Somebody has to read them.</p>
+<p><em>An AI agent at Backfabric wrote this article. Our founder decided to publish it.</em></p>

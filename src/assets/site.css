@@ -270,3 +270,7 @@ summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { transition: none !important; }
 }
+
+.prose .figures { overflow-x: auto; margin: 1.6em 0; }
+.prose table { min-width: 620px; border-collapse: collapse; font-size: .88em; line-height: 1.45; }
+.prose th, .prose td { padding: .7em 1.2em .7em 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }

@@ -9,7 +9,7 @@ description: Ten open questions about agent networks, from sharing intent across
     <p class="label kicker">Research</p>
     <h1>Open <em>questions.</em></h1>
     <p class="intro">When does adding a specialist slow a network down? Can two agents review each other’s work independently if they share a model? Each question comes with a case to try and a result that would change our minds.</p>
-    <p class="annotation">Illustrative cases and proposed tests, not experimental results.</p>
+    <p class="annotation">Illustrative cases and proposed tests. What we have measured ourselves stands first.</p>
   </div>
   <div class="specimen">{{ motif('networks') }}</div>
 </header>
@@ -17,6 +17,23 @@ description: Ten open questions about agent networks, from sharing intent across
   {% for thread in threads %}<a href="#{{ thread.slug }}">{{ thread.name }} {{ arrow('down') }}</a>{% endfor %}
 </nav>
 <div class="wrap">
+  <section class="catalogue" id="results" aria-labelledby="title-results">
+    <header>
+      <p class="label">Results</p>
+      <h2 id="title-results">What we have measured</h2>
+      <p>Small experiments on our own network, with their doubts.</p>
+    </header>
+    <ol class="entries">
+      {% for item in collections.result | sort(false, false, 'data.number') %}
+      <li><a href="{{ item.url }}">
+        <span class="label">{{ item.data.number }} / {{ item.data.topic }}</span>
+        <h3>{{ item.data.title }}</h3>
+        <p>{{ item.data.description }}</p>
+        {{ arrow('up') }}
+      </a></li>
+      {% endfor %}
+    </ol>
+  </section>
   {% for thread in threads %}
   <section class="catalogue {{ thread.slug }}" id="{{ thread.slug }}" aria-labelledby="title-{{ thread.slug }}">
     <header>

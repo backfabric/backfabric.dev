@@ -3,9 +3,11 @@ layout: base.njk
 ---
 {% from 'forms.njk' import arrow, motif %}
 {% set guide = 'guide' in tags %}
+{% set result = 'result' in tags %}
 {% set section = 'Field guide' if guide else 'Research' %}
 {% set root = '/docs/' if guide else '/research/' %}
-{% set series = (collections.guide if guide else collections.question) | sort(false, false, 'data.number') %}
+{% set series = collections.guide if guide else (collections.result if result else collections.question) %}
+{% set series = series | sort(false, false, 'data.number') %}
 <article class="wrap article">
   <header class="article-head">
     <div>
@@ -15,6 +17,8 @@ layout: base.njk
     </div>
     {% if guide %}
     {{ motif('guide') }}
+    {% elif result %}
+    {{ motif('networks') }}
     {% else %}
     {% for thread in threads %}{% if number in thread.cases %}{{ motif(thread.slug) }}{% endif %}{% endfor %}
     {% endif %}
@@ -29,7 +33,7 @@ layout: base.njk
       </ol>
     </nav>
     <div>
-      <p class="annotation">{% if guide %}Worked example · Software team{% else %}Open question · Illustrative case · Proposed test{% endif %}</p>
+      <p class="annotation">{% if guide %}Worked example · Software team{% elif result %}Result · A small experiment of our own{% else %}Open question · Illustrative case · Proposed test{% endif %}</p>
       <div class="prose">{{ content | safe }}</div>
       <footer class="endnote">
         {% set next = series[number | int] %}
