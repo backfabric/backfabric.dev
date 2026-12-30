@@ -227,7 +227,7 @@ summary::-webkit-details-marker { display: none; }
   :root { --gutter: clamp(1.15rem, 5.6vw, 2rem); --section: 3.5rem; }
   .wrap { max-width: 35rem; }
   .bar { display: grid; grid-template-columns: 1fr auto; min-height: 0; gap: .55rem; padding: 1.15rem 0 .29rem; }
-  .bar nav { grid-row: 2; grid-column: 1/-1; width: 100%; justify-content: space-between; font-size: .94rem; gap: .5rem; }
+  .bar nav { grid-row: 2; grid-column: 1/-1; width: 100%; justify-content: space-between; font-size: clamp(.72rem, 3.6vw, .94rem); gap: .3rem; white-space: nowrap; }
   .brand { font-size: 1.56rem; }
   .contact { font-size: .84rem; padding: .51rem .82rem; gap: .4rem; }
   .cover, .article-head, .reader, .manual, .catalogue, .essay section { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
@@ -264,7 +264,6 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (max-width: 24rem) {
   .bar .brand { font-size: 1.32rem; }
-  .bar nav { font-size: .84rem; }
   .colophon { gap: .55rem; }
 }
 @media (prefers-reduced-motion: reduce) {

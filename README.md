@@ -15,6 +15,10 @@ npm run build    # into _site/
   The four diagrams live in `src/_includes/agent-graphs.njk` and the glossary in `src/_includes/architecture-vocabulary.njk`.
   Keep the section anchors stable for direct links. `/docs/architecture/`
   is the separate field guide chapter on shared work.
+- `src/software.njk`: [Software](https://backfabric.dev/software/), an introduction to
+  [pulumi-agent-network](https://github.com/backfabric/pulumi-agent-network). The library's README is the
+  reference: link to its sections instead of repeating them, and update this page when a release
+  changes what it shows. Publish such a change after the release.
 - `src/research/`: open questions, illustrative software cases and proposed tests.
   Group cases by number in `src/_data/threads.json`.
 - `src/docs/`: a field guide with templates. The cases and chapters share

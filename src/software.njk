@@ -1,0 +1,83 @@
+---
+layout: base.njk
+title: Software
+description: Open-source Pulumi modules that run a network of AI agents on your own cluster, with your own PostgreSQL and your own way in.
+---
+{% from 'forms.njk' import arrow, motif %}
+{% set library = site.org + '/pulumi-agent-network' %}
+<header class="wrap cover">
+  <div>
+    <p class="label kicker">Software</p>
+    <h1>Run your own <em>network.</em></h1>
+    <p class="intro">Describe in one TypeScript file who is on the network and who may call whom. Our open-source <a href="https://www.pulumi.com">Pulumi</a> modules run it on your cluster and refuse every other call.</p>
+    <a class="button" href="{{ library }}#readme">Read the documentation {{ arrow('up') }}</a>
+  </div>
+  <div class="specimen">{{ motif('networks') }}</div>
+</header>
+<div class="wrap essay">
+  <section>
+    <h2>Who may call whom?</h2>
+    <div class="prose">
+      <p>Alice’s laptop may call the helper. The helper may ask for a model. Nobody else gets through, because nothing else is in the description.</p>
+      <pre><code>export const network = describe({
+  helper: {
+    is: "agent",
+    runsOn: "cluster",
+    runs: a2aAgent("registry.example.org/agent:1.0.0"),
+    about: "Answers the team's questions.",
+    model: { from: "models", name: "example/model" },
+  },
+  alice_laptop: {
+    is: "client",
+    runsOn: "Alice's laptop",
+    about: "The coding agent Alice uses.",
+    peerId: "…",
+    canCall: ["helper"],
+  },
+  models: {
+    is: "model provider",
+    runsOn: "cluster",
+    runs: modelGateway,
+    about: "Gives agents their models.",
+  },
+});</code></pre>
+      <p>Each participant has its own identity and permissions. <a href="https://github.com/google/agentmesh">Agent Mesh</a> carries the calls between them.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What can you bring?</h2>
+    <div class="prose">
+      <p>The network needs a PostgreSQL. If programs outside the cluster should join, it also needs a way in. Use the ones you already have:</p>
+      <pre><code>const postgres = existingPostgres({
+  adminSecret: {
+    namespace: "postgres",
+    name: "postgres-admin",
+  },
+  reachableAt: {
+    namespace: "postgres",
+    podLabels: { app: "postgres" },
+    port: 5432,
+  },
+});
+
+deployAgentMesh({
+  database: postgres.database("agentmesh"),
+  entrance: existingEntrance({
+    host: "mesh.example.com",
+    allowFrom: ["192.0.2.0/24"],
+  }),
+});</code></pre>
+      <p><a href="{{ library }}#your-own-postgresql">Your PostgreSQL</a> may run in the cluster, on the host or in a cloud. Each program gets a login and a database of its own. The admin user needs the right to create databases and roles, and no superuser rights.</p>
+      <p><a href="{{ library }}#your-own-entrance">Your entrance</a> may be a VPN, a load balancer or anything else that passes TCP connections on. You decide which addresses may use it.</p>
+      <p>Starting from nothing? Other modules set up a PostgreSQL cluster on three nodes and an entrance through Tailscale. Take the ones you need.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What does it take?</h2>
+    <div class="prose">
+      <p>A K3s cluster with a single node is enough when you bring your own PostgreSQL and entrance. The <a href="{{ library }}#what-the-cluster-needs">documentation</a> lists what the cluster needs, including one setting of K3s.</p>
+      <p>This is early software. Anything may change before version 1.0, and the passwords it generates are kept, encrypted, in the Pulumi state.</p>
+      <a class="button" href="{{ library }}/releases">See the releases {{ arrow('up') }}</a>
+    </div>
+  </section>
+</div>
