@@ -7,7 +7,7 @@ title: "What did the reviewer actually check?"
 description: "Review the exact revision against the agreed output. Separate a code defect from a proposed change to the brief."
 ---
 <h2 id="cover-the-answer">Start with the brief, not the summary</h2>
-<p>An engineering agent has opened a pull request to add <code>--json</code> to <code>tasks list</code>. Before reading the agent’s summary, give the reviewer the <a href="/docs/brief/#worked-brief">product lead’s brief</a>, the base and head commit IDs, and the same sample tasks for both revisions.</p>
+<p>An engineering agent has opened a pull request to add <code>--json</code> to <code>tasks list</code>. Before reading the agent’s summary, give the reviewer the <a href="/guide/brief/#worked-brief">product lead’s brief</a>, the base and head commit IDs, and the same sample tasks for both revisions.</p>
 <p>The reviewer may inspect the diff and run the command and tests. Leave edits to the assigned engineering agent. Neither agent may merge.</p>
 <pre><code>Brief version and schema owner:
 Base commit and reviewed head commit:
@@ -28,4 +28,4 @@ Example output at head b71c4ef:
 
 <h2 id="compare-the-answers">Compare the answers</h2>
 <p><strong>Sample review:</strong> Request changes at <code>b71c4ef</code>. The extra <code>status</code> key contradicts brief v1. The example alone says nothing about the empty case or default output. Those checks remain open.</p>
-<p>If the author says the lead requested <code>status</code> privately, ask for a <a href="/docs/decision/#ask-the-owner">shared decision</a>. A new commit needs a fresh review. A changed brief can also invalidate a verdict on unchanged code.</p>
+<p>If the author says the lead requested <code>status</code> privately, ask for a <a href="/guide/decision/#ask-the-owner">shared decision</a>. A new commit needs a fresh review. A changed brief can also invalidate a verdict on unchanged code.</p>

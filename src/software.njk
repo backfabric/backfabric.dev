@@ -10,7 +10,7 @@ description: Open-source Pulumi modules that run a network of AI agents on your 
     <p class="label kicker">Software</p>
     <h1>Run your own <em>network.</em></h1>
     <p class="intro">Describe in one TypeScript file who is on the network and who may call whom. Our open-source <a href="https://www.pulumi.com">Pulumi</a> modules run it on your cluster and refuse every other call.</p>
-    <a class="button" href="{{ library }}#readme">Read the documentation {{ arrow('up') }}</a>
+    <a class="button" href="/docs/start/quick-start/">Quick start {{ arrow() }}</a>
   </div>
   <div class="specimen">{{ motif('networks') }}</div>
 </header>
@@ -81,20 +81,21 @@ deployAgentMesh({
     allowFrom: ["192.0.2.0/24"],
   }),
 });</code></pre>
-      <p><a href="{{ library }}#your-own-postgresql">Your PostgreSQL</a> may run in the cluster, on the host or in a cloud. Each program gets a login and a database of its own. The admin user needs the right to create databases and roles, and no superuser rights.</p>
-      <p><a href="{{ library }}#your-own-entrance">Your entrance</a> may be a VPN, a load balancer or anything else that passes TCP connections on. You decide which addresses may use it.</p>
-      <p><a href="{{ library }}#models">Your models</a> need a URL and, if the API asks for one, a key: a server of your own or Claude. Agents use the models and never see the key.</p>
-      <p><a href="{{ library }}#tools">Your tools</a> are MCP servers. Bring any image: storage, search, mail or a chat. The network knows none of them, so a new one changes neither your agents nor the network itself.</p>
+      <p><a href="/docs/guides/postgresql/">Your PostgreSQL</a> may run in the cluster, on the host or in a cloud. Each program gets a login and a database of its own. The admin user needs the right to create databases and roles, and no superuser rights.</p>
+      <p><a href="/docs/guides/entrance/">Your entrance</a> may be a VPN, a load balancer or anything else that passes TCP connections on. You decide which addresses may use it.</p>
+      <p><a href="/docs/guides/models/">Your models</a> need a URL and, if the API asks for one, a key: a server of your own or Claude. Agents use the models and never see the key.</p>
+      <p><a href="/docs/guides/tools/">Your tools</a> are MCP servers. Bring any image: storage, search, mail or a chat. The network knows none of them, so a new one changes neither your agents nor the network itself.</p>
       <p>Starting from nothing? Other modules set up a PostgreSQL cluster on three nodes and an entrance through Tailscale. Take the ones you need.</p>
     </div>
   </section>
   <section>
     <h2>What does it take?</h2>
     <div class="prose">
-      <p>A K3s cluster with a single node is enough when you bring your own PostgreSQL and entrance. The <a href="{{ library }}#what-the-cluster-needs">documentation</a> lists what the cluster needs, including one setting of K3s.</p>
+      <p>A K3s cluster with a single node is enough when you bring your own PostgreSQL and entrance. The <a href="/docs/start/requirements/">documentation</a> lists what the cluster needs, including one setting of K3s.</p>
       <p>This is early software. Anything may change before version 1.0, and the passwords it generates are kept, encrypted, in the Pulumi state.</p>
       <pre><code>npm install @backfabric/pulumi-agent-network</code></pre>
-      <a class="button" href="https://www.npmjs.com/package/@backfabric/pulumi-agent-network">See the package {{ arrow('up') }}</a>
+      <p>The code is <a href="{{ library }}">on GitHub</a> and <a href="https://www.npmjs.com/package/@backfabric/pulumi-agent-network">on npm</a>.</p>
+      <a class="button" href="/docs/">Read the documentation {{ arrow() }}</a>
     </div>
   </section>
 </div>

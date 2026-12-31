@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Inter;
+  src: url("/assets/fonts/inter.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --sl-font: Inter, system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --sl-color-accent-low: #101f52;
+  --sl-color-accent: #3f6cf5;
+  --sl-color-accent-high: #b8caff;
+  --sl-color-black: #050a15;
+  --sl-color-bg-nav: #070d1b;
+  --sl-color-bg-sidebar: #070d1b;
+}
+:root[data-theme="light"] {
+  --sl-color-accent-low: #dbe5fd;
+  --sl-color-accent: #225cf0;
+  --sl-color-accent-high: #173fd2;
+  --sl-color-white: #081022;
+  --sl-color-black: #ffffff;
+  --sl-color-gray-2: #303c53;
+  --sl-color-gray-3: #52617a;
+  --sl-color-bg-nav: #f6f9fe;
+  --sl-color-bg-sidebar: #f6f9fe;
+}
+.sl-markdown-content :is(h2, h3), h1 { letter-spacing: -.035em; }

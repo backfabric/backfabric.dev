@@ -5,7 +5,7 @@ layout: base.njk
 {% set guide = 'guide' in tags %}
 {% set result = 'result' in tags %}
 {% set section = 'Field guide' if guide else 'Research' %}
-{% set root = '/docs/' if guide else '/research/' %}
+{% set root = '/guide/' if guide else '/research/' %}
 {% set series = collections.guide if guide else (collections.result if result else collections.question) %}
 {% set series = series | sort(false, false, 'data.number') %}
 <article class="wrap article">
@@ -42,7 +42,7 @@ layout: base.njk
         {% elif guide %}
         <a href="/research/"><span class="label">Continue with the research</span>Explore the questions behind the guide {{ arrow() }}</a>
         {% else %}
-        <a href="/docs/"><span class="label">Try it with your team</span>Open the field guide {{ arrow() }}</a>
+        <a href="/guide/"><span class="label">Try it with your team</span>Open the field guide {{ arrow() }}</a>
         {% endif %}
       </footer>
     </div>

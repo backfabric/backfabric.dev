@@ -53,11 +53,11 @@ description: "A network of agents can work on many tasks at once. Each task has 
         <p>Engineering can assign fifteen roles and run three at a time. When the review ends, the temporary workers can disappear. The findings stay with the task. A reviewer needs a <a href="/research/identity/">separate identity</a> when another party must be able to verify who took responsibility for the verdict.</p>
 
         <h2 id="recovery">What survives a lost coordinator?</h2>
-        <p>Consider a different task from the <a href="/docs/">field guide</a>. A maintainer asks Engineering to add a JSON output option to a command-line tool. The coordinator stops while the tests are running. Starting the whole team again would duplicate work.</p>
+        <p>Consider a different task from the <a href="/guide/">field guide</a>. A maintainer asks Engineering to add a JSON output option to a command-line tool. The coordinator stops while the tests are running. Starting the whole team again would duplicate work.</p>
         {{ recovery() }}
         <p>A replacement can use a different model and harness. It needs a record of the assignment, its limits and the outstanding work:</p>
         <blockquote>
-          <p><strong>Task 42 · Engineering</strong><br>Add <code>tasks list --json</code> as defined in <a href="/docs/brief/#worked-brief">brief v1</a>. Preserve the default output. One pull request, no merge.</p>
+          <p><strong>Task 42 · Engineering</strong><br>Add <code>tasks list --json</code> as defined in <a href="/guide/brief/#worked-brief">brief v1</a>. Preserve the default output. One pull request, no merge.</p>
           <p><strong>Checkpoint</strong><br>Code and examples saved at revision <code>c71a2e8</code>. Test job <code>t-9</code> is checking that revision. No pull request yet.</p>
           <p><strong>Next action</strong><br>Collect the result of <code>t-9</code>. If it passes, request an independent review of that exact revision. If the branch changes, check the new revision before opening the pull request.</p>
         </blockquote>
@@ -83,7 +83,7 @@ description: "A network of agents can work on many tasks at once. Each task has 
         </ul>
       </div>
       <footer class="endnote">
-        <a href="/docs/brief/"><span class="label">Field guide</span>Write a brief for an engineering agent {{ arrow() }}</a>
+        <a href="/guide/brief/"><span class="label">Field guide</span>Write a brief for an engineering agent {{ arrow() }}</a>
       </footer>
     </div>
   </div>

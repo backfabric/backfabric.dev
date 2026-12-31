@@ -5,11 +5,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "eleventy",
+    "docs": "bash scripts/docs.sh",
+    "build": "eleventy && astro build --root docs",
     "start": "eleventy --serve"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.8",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.5",
     "js-yaml": "^4.1.1",
     "markdown-it": "^14.1.0"
   }

@@ -1,0 +1,13 @@
+---
+import icon from "../../src/assets/favicon.svg?url";
+---
+<div class="title">
+  <a href="/" aria-label="Backfabric home"><img src={icon} alt="" width="30" height="30" /><span>Backfabric</span></a>
+  <a href="/docs/">Docs</a>
+</div>
+<style>
+  .title { display: flex; align-items: center; gap: .85rem; }
+  a { display: flex; align-items: center; gap: .4rem; color: var(--sl-color-white); text-decoration: none; }
+  a:first-child { font-size: 1.4rem; font-weight: 625; letter-spacing: -.06em; }
+  a:last-child { padding-left: .85rem; border-left: 1px solid var(--sl-color-gray-5); color: var(--sl-color-gray-2); }
+</style>
