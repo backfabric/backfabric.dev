@@ -18,7 +18,7 @@ description: Open-source Pulumi modules that run a network of AI agents on your 
   <section>
     <h2>Who may call whom?</h2>
     <div class="prose">
-      <p>Alice’s laptop may call the helper. The helper may ask for a model. Nobody else gets through, because nothing else is in the description.</p>
+      <p>Alice’s laptop may call the helper. The helper may ask for a model and use one tool. Nobody else gets through, because nothing else is in the description.</p>
       <pre><code>export const network = describe({
   helper: {
     is: "agent",
@@ -26,6 +26,7 @@ description: Open-source Pulumi modules that run a network of AI agents on your 
     runs: a2aAgent("registry.example.org/agent:1.0.0"),
     about: "Answers the team's questions.",
     model: { from: "models", name: "example/model" },
+    canCall: ["weather"],
   },
   alice_laptop: {
     is: "client",
@@ -33,6 +34,15 @@ description: Open-source Pulumi modules that run a network of AI agents on your 
     about: "The coding agent Alice uses.",
     peerId: "…",
     canCall: ["helper"],
+  },
+  weather: {
+    is: "tool",
+    runsOn: "cluster",
+    runs: mcpServer({
+      image: "registry.example.org/weather:1.0.0",
+      port: 8000,
+    }),
+    about: "Tells the weather.",
   },
   models: {
     is: "model provider",
@@ -74,6 +84,7 @@ deployAgentMesh({
       <p><a href="{{ library }}#your-own-postgresql">Your PostgreSQL</a> may run in the cluster, on the host or in a cloud. Each program gets a login and a database of its own. The admin user needs the right to create databases and roles, and no superuser rights.</p>
       <p><a href="{{ library }}#your-own-entrance">Your entrance</a> may be a VPN, a load balancer or anything else that passes TCP connections on. You decide which addresses may use it.</p>
       <p><a href="{{ library }}#models">Your models</a> need a URL and, if the API asks for one, a key: a server of your own or Claude. Agents use the models and never see the key.</p>
+      <p><a href="{{ library }}#tools">Your tools</a> are MCP servers. Bring any image: storage, search, mail or a chat. The network knows none of them, so a new one changes neither your agents nor the network itself.</p>
       <p>Starting from nothing? Other modules set up a PostgreSQL cluster on three nodes and an entrance through Tailscale. Take the ones you need.</p>
     </div>
   </section>
