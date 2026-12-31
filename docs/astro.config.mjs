@@ -9,7 +9,7 @@ export default defineConfig({
   outDir: "../_site/docs",
   trailingSlash: "always",
   // The field guide used to be here.
-  redirects: Object.assign({}, ...["brief", "review", "decision", "architecture"].map(guide)),
+  redirects: Object.assign({ "/guides/laptop": "/docs/guides/joining/" }, ...["brief", "review", "decision", "architecture"].map(guide)),
   integrations: [starlight({
     title: "Backfabric",
     favicon: "/favicon.svg",
@@ -22,7 +22,7 @@ export default defineConfig({
       { label: "Concepts", items: ["concepts/participants", "concepts/permissions"] },
       {
         label: "Guides",
-        items: ["guides/postgresql", "guides/entrance", "guides/models", "guides/tools", "guides/connector", "guides/large-files", "guides/laptop", "guides/own-program"],
+        items: ["guides/postgresql", "guides/entrance", "guides/models", "guides/tools", "guides/connector", "guides/large-files", "guides/joining", "guides/own-program"],
       },
       { label: "Reference", items: ["reference/network", "reference/modules", "reference/settings", "reference/agent-image"] },
       { label: "Upgrading", items: ["upgrading"] },
